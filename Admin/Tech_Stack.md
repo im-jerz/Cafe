@@ -1,0 +1,1 @@
+May dalawang folder frontend and backend. Sa frontend ang tech stack ay React + Vite + TypeScript + Tailwind CSS. Sa backend ang tech stack ay Nestjs + TypeScript. Sa database folder ng root doon mag sisave lahat ng data dahil ito ay shared database gamit ang SQLite.
