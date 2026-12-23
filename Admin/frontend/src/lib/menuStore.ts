@@ -12,7 +12,29 @@ export type MenuItem = {
   createdAt: string; // ISO
 };
 
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) || "http://localhost:3001";
+const rawApiBase = (import.meta.env.VITE_API_URL as string | undefined) || "http://localhost:3001";
+const API_BASE = rawApiBase.replace(/\/+$/, "");
+
+/**
+ * Resolve menu images (relative `/uploads/...` or legacy absolute URLs) against
+ * the Admin backend. External image URLs are kept as-is.
+ */
+export function resolveMenuImageUrl(image?: string): string {
+  if (!image) return "";
+  const value = image.trim();
+  if (!value || value.startsWith("data:") || value.startsWith("blob:")) return value;
+
+  try {
+    const url = new URL(value, API_BASE);
+    if (url.pathname.startsWith("/uploads/")) {
+      return `${API_BASE}${url.pathname}${url.search}`;
+    }
+  } catch {
+    return value;
+  }
+
+  return value;
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -85,7 +107,8 @@ export async function uploadMenuImage(file: File): Promise<string> {
 
   const url = data?.url;
   if (!url) throw new Error("Upload did not return a file URL.");
-  return `${API_BASE}${url}`;
+  // Store a backend-independent path; each app resolves it to its own backend.
+  return url;
 }
 
 async function compressImageFile(file: File): Promise<File> {

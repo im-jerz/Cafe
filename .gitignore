@@ -8,11 +8,14 @@ node_modules/
 # Build outputs
 dist/
 build/
+coverage/
 
 # Environment / secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Logs
 *.log
@@ -30,6 +33,7 @@ Thumbs.db
 .cache/
 .tmp/
 *.tsbuildinfo
+.eslintcache
 
 # Runtime data/uploads (keep folders if needed)
 uploads/*

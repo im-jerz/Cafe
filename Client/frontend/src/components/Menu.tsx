@@ -1,4 +1,5 @@
 ﻿import { useEffect, useMemo, useState } from "react";
+import { API_BASE } from "../lib/api";
 
 type MenuItem = {
   id: string;
@@ -8,8 +9,6 @@ type MenuItem = {
   status: "Available" | "Unavailable";
   description: string;
 };
-
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) || "http://localhost:3002";
 
 const fallback: MenuItem[] = [
   { id: "f1", name: "Espresso", category: "Coffee", price: 140, status: "Available", description: "double shot, rich & bold" },

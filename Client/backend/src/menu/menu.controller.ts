@@ -55,10 +55,22 @@ function readAll(): MenuItem[] {
   }
 }
 
+function toRelativeUploadPath(value: string): string {
+  const image = String(value ?? "").trim();
+  if (!image) return "";
+  try {
+    const url = new URL(image);
+    if (url.pathname.startsWith("/uploads/")) return `${url.pathname}${url.search}`;
+  } catch {
+    // Already relative or not a URL; keep as-is.
+  }
+  return image;
+}
+
 @Controller("api/menu")
 export class MenuController {
   @Get()
   list() {
-    return readAll();
+    return readAll().map((item) => ({ ...item, image: toRelativeUploadPath(item.image) }));
   }
 }

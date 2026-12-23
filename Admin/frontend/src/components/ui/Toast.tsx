@@ -18,19 +18,19 @@ const ICON: Record<ToastKind, string> = {
 };
 
 const STYLES: Record<ToastKind, string> = {
-  success: "border-[#7A9A6A]/40 bg-[#F3F8F1] text-[#3F5A34]",
-  error: "border-[#D89A8C]/60 bg-[#FDF4F2] text-[#8F3D2E]",
-  warning: "border-[#D8C28A]/70 bg-[#FBF8EE] text-[#7A6530]",
-  info: "border-[#C9C2B8] bg-[#FAF7F2] text-[#5C3D2E]",
-  loading: "border-[#C9C2B8] bg-[#FAF7F2] text-[#5C3D2E]",
+  success: "border-[#CFE0C8] bg-[#F5FAF3] text-[#47603F]",
+  error: "border-[#E8C9C2] bg-[#FDF6F4] text-[#8A4234]",
+  warning: "border-[#E9DBBD] bg-[#FCF8EF] text-[#7A6530]",
+  info: "border-[#DDD6CC] bg-white text-[#4A4039]",
+  loading: "border-[#DDD6CC] bg-white text-[#4A4039]",
 };
 
 const DOT: Record<ToastKind, string> = {
-  success: "bg-[#6F9360] text-white",
-  error: "bg-[#C45A4A] text-white",
-  warning: "bg-[#D2A84A] text-white",
-  info: "bg-[#7A6A5A] text-white",
-  loading: "bg-[#7A6A5A] text-white",
+  success: "bg-[#6D9062] text-white",
+  error: "bg-[#BF6554] text-white",
+  warning: "bg-[#C9A252] text-white",
+  info: "bg-[#7C6E62] text-white",
+  loading: "bg-[#7C6E62] text-white",
 };
 
 export function useToast() {
@@ -74,19 +74,19 @@ export function ToastViewport({ toasts, onClose }: { toasts: ToastItem[]; onClos
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`pointer-events-auto flex items-start gap-3 rounded-[14px] border px-4 py-3 shadow-[0_10px_30px_rgba(44,30,18,0.08)] backdrop-blur-sm transition-all duration-300 ${
+          className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-[0_10px_28px_rgba(47,42,38,0.10)] backdrop-blur-sm transition-all duration-300 ${
             STYLES[t.kind]
           } ${t.leaving ? "translate-x-3 opacity-0" : "translate-x-0 opacity-100"}`}
           role="status"
         >
-          <span className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${DOT[t.kind]} ${t.kind === "loading" ? "animate-pulse" : ""}`}>
+          <span className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${DOT[t.kind]} ${t.kind === "loading" ? "animate-pulse" : ""}`}>
             {ICON[t.kind]}
           </span>
-          <p className="flex-1 font-body text-[14px] leading-[1.6]">{t.message}</p>
+          <p className="flex-1 font-body text-[13.5px] leading-[1.55]">{t.message}</p>
           <button
             type="button"
             onClick={() => onClose(t.id)}
-            className="ml-1 text-[18px] leading-none opacity-50 transition hover:opacity-100"
+            className="ml-1 text-[17px] leading-none opacity-50 transition hover:opacity-100"
             aria-label="Close notification"
           >
             ×
