@@ -66,13 +66,25 @@ function writeAll(items: MenuItem[]) {
   writeFileSync(dbFile, JSON.stringify(items, null, 2), "utf-8");
 }
 
+function toRelativeUploadPath(value: string): string {
+  const image = String(value ?? "").trim();
+  if (!image) return "";
+  try {
+    const url = new URL(image);
+    if (url.pathname.startsWith("/uploads/")) return `${url.pathname}${url.search}`;
+  } catch {
+    // Already relative or not a URL; keep as-is.
+  }
+  return image;
+}
+
 function normalize(item: Partial<MenuItem>): MenuItem {
   const name = String(item.name ?? "").trim();
   const category = String(item.category ?? "") as MenuCategory;
   const price = Number(item.price);
   const status = (item.status === "Unavailable" ? "Unavailable" : "Available") as MenuStatus;
   const description = String(item.description ?? "").trim();
-  const image = String(item.image ?? "");
+  const image = toRelativeUploadPath(String(item.image ?? ""));
   const allowed = ["Coffee", "Pastries", "Non-Coffee", "Other"];
   if (!name || name.length < 2 || name.length > 60) throw new Error("Invalid name.");
   if (!allowed.includes(category)) throw new Error("Invalid category.");
@@ -94,7 +106,7 @@ function normalize(item: Partial<MenuItem>): MenuItem {
 export class MenuController {
   @Get()
   list() {
-    return readAll();
+    return readAll().map((item) => ({ ...item, image: toRelativeUploadPath(item.image) }));
   }
 
   @Post()

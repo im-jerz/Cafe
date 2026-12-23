@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
+import { API_BASE, resolveMenuImageUrl } from "../lib/api";
 
 type MenuItem = {
   id: string;
@@ -12,8 +13,6 @@ type MenuItem = {
 };
 
 type CartItem = { item: MenuItem; qty: number };
-
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) || "http://localhost:3002";
 
 const fallback: MenuItem[] = [
   { id: "seed-1", name: "Espresso", category: "Coffee", price: 140, status: "Available", description: "Double shot, rich and bold." },
@@ -241,7 +240,7 @@ export function OrderOnline() {
                       <div key={item.id} className="flex items-center justify-between gap-4 border-b border-line/70 py-3">
                         <div className="flex items-center gap-3 min-w-0">
                           {item.image ? (
-                            <img src={item.image} alt={item.name} className="h-14 w-14 object-cover border border-line/70 bg-sand shrink-0" loading="lazy" />
+                            <img src={resolveMenuImageUrl(item.image)} alt={item.name} className="h-14 w-14 object-cover border border-line/70 bg-sand shrink-0" loading="lazy" />
                           ) : (
                             <div className="h-14 w-14 border border-line/70 bg-sand/70 flex items-center justify-center font-body text-[10px] text-bark/40 shrink-0">No img</div>
                           )}

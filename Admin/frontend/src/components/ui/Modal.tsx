@@ -20,15 +20,20 @@ export function Modal({ open, title, children, onClose, wide }: Props) {
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center px-4 py-6" role="dialog" aria-modal="true" aria-label={title}>
-      <button className="absolute inset-0 bg-espresso/35 backdrop-blur-[2px]" aria-label="Close modal" onClick={onClose} />
-      <div className={`relative w-full ${wide ? "max-w-[760px]" : "max-w-[520px]"} max-h-[calc(100vh-3rem)] overflow-auto bg-[#FBF8F3] border border-line shadow-[0_20px_60px_rgba(44,30,18,0.18)]`}>
-        <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-line/80">
-          <h3 className="font-display text-[30px] leading-[1.1] text-espresso">{title}</h3>
-          <button type="button" onClick={onClose} className="text-bark/50 hover:text-espresso transition-colors text-[24px] leading-none px-1" aria-label="Close">
+      <button className="absolute inset-0 bg-[#2F2A26]/25 backdrop-blur-[3px]" aria-label="Close modal" onClick={onClose} />
+      <div className={`relative w-full ${wide ? "max-w-[760px]" : "max-w-[520px]"} max-h-[calc(100vh-3rem)] overflow-auto rounded-2xl bg-white border border-line/80 shadow-[0_24px_60px_rgba(47,42,38,0.16)]`}>
+        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-line/70">
+          <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] text-espresso">{title}</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-bark/55 hover:bg-[#F4F1EC] hover:text-espresso text-[20px] leading-none"
+            aria-label="Close"
+          >
             ×
           </button>
         </div>
-        <div className="px-6 py-6">{children}</div>
+        <div className="px-6 py-5">{children}</div>
       </div>
     </div>
   );
