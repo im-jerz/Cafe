@@ -5,6 +5,8 @@ const links = [
   { label: "Menu", href: "#menu" },
   { label: "Gallery", href: "#gallery" },
   { label: "Visit", href: "#visit" },
+  { label: "Feedback", href: "#feedback" },
+  { label: "Apply as Rider", href: "#apply-rider" },
 ];
 
 export function Nav() {

@@ -1,5 +1,4 @@
-﻿export const CASHER_USERNAME = "0x123";
-export const CASHER_PASSWORD = "Cardo123@";
+﻿export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined) || "http://localhost:3003";
 
 const SESSION_KEY = "hiraya_casher_session";
 const RATE_KEY = "hiraya_casher_login_rate";
@@ -34,7 +33,29 @@ export function isCasherLoggedIn(): boolean {
   return localStorage.getItem(SESSION_KEY) === "1";
 }
 
-export function loginCasher(username: string, password: string): { ok: true } | { ok: false; reason: "locked" | "invalid"; retryAfterMs?: number } {
+function markSuccess() {
+  localStorage.setItem(SESSION_KEY, "1");
+  writeRate({ attempts: 0, lockedUntil: 0 });
+}
+
+function markFailure() {
+  const rate = readRate();
+  const now = Date.now();
+  const attempts = rate.lockedUntil > 0 && rate.lockedUntil <= now ? 0 : rate.attempts;
+  const nextAttempts = attempts + 1;
+  if (nextAttempts >= MAX_ATTEMPTS) {
+    const lockedUntil = now + LOCK_MS;
+    writeRate({ attempts: nextAttempts, lockedUntil });
+    return { locked: true as const, retryAfterMs: LOCK_MS };
+  }
+  writeRate({ attempts: nextAttempts, lockedUntil: 0 });
+  return { locked: false as const, retryAfterMs: 0 };
+}
+
+export async function loginCasher(
+  username: string,
+  password: string
+): Promise<{ ok: true } | { ok: false; reason: "locked" | "invalid" | "error"; retryAfterMs?: number; message?: string }> {
   const rate = readRate();
   const now = Date.now();
 
@@ -42,24 +63,27 @@ export function loginCasher(username: string, password: string): { ok: true } | 
     return { ok: false, reason: "locked", retryAfterMs: rate.lockedUntil - now };
   }
 
-  // lock expired -> reset attempts
-  const attempts = rate.lockedUntil > 0 && rate.lockedUntil <= now ? 0 : rate.attempts;
+  try {
+    const res = await fetch(`${API_BASE}/api/casher-auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password }),
+    });
+    const data = await res.json().catch(() => null);
 
-  if (username === CASHER_USERNAME && password === CASHER_PASSWORD) {
-    localStorage.setItem(SESSION_KEY, "1");
-    writeRate({ attempts: 0, lockedUntil: 0 });
-    return { ok: true };
+    if (res.ok && data?.ok) {
+      markSuccess();
+      return { ok: true };
+    }
+
+    const failure = markFailure();
+    const message = (data && (data.message || data.error)) || "The username or password you entered is incorrect.";
+    if (failure.locked) return { ok: false, reason: "locked", retryAfterMs: failure.retryAfterMs, message };
+    return { ok: false, reason: "invalid", message };
+  } catch {
+    // Network/server error: do not count as credential failure, but report error.
+    return { ok: false, reason: "error", message: "Could not connect to the server. Please try again." };
   }
-
-  const nextAttempts = attempts + 1;
-  if (nextAttempts >= MAX_ATTEMPTS) {
-    const lockedUntil = now + LOCK_MS;
-    writeRate({ attempts: nextAttempts, lockedUntil });
-    return { ok: false, reason: "locked", retryAfterMs: LOCK_MS };
-  }
-
-  writeRate({ attempts: nextAttempts, lockedUntil: 0 });
-  return { ok: false, reason: "invalid" };
 }
 
 export function getLoginLockRemainingMs(): number {

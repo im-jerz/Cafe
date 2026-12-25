@@ -128,7 +128,7 @@ function statusBadge(status: InventoryItem["status"]) {
 function riskBadge(risk: ForecastItem["risk"]) {
   if (risk === "Critical") return "bg-[#F6ECEA] text-[#A04A3A]";
   if (risk === "High") return "bg-[#FBF3E3] text-[#8A6530]";
-  if (risk === "Medium") return "bg-[#F2EFEA] text-[#6A5A3A]";
+  if (risk === "Medium") return "bg-[#FFFAEB] text-[#B54708]";
   return "bg-[#EDF4E8] text-[#557245]";
 }
 
@@ -466,8 +466,8 @@ export function InventoryManagement() {
   const clearAllFilters = () => { setSearch(""); setCategoryFilter("All"); setStatusFilter("All"); };
   const colToggle = (key: keyof typeof visibleCols) => setVisibleCols((v) => ({ ...v, [key]: !v[key] }));
 
-  const inputBase = "w-full rounded-[10px] border bg-[#FCFAF7] px-3.5 py-2.5 font-body text-[13.5px] text-espresso outline-none transition-colors duration-200 placeholder:text-bark/40 focus:border-[#BEB5A9] focus:bg-white";
-  const inputErr = "border-[#D98A7C] bg-[#FFF8F6]";
+  const inputBase = "w-full rounded-[10px] border bg-white px-3.5 py-2.5 font-body text-[15px] text-espresso outline-none transition-colors duration-200 placeholder:text-[#98A2B3] focus:border-[#C47A58] focus:bg-white";
+  const inputErr = "border-[#FDA29B] bg-[#FFF6F5]";
   const inputOk = "border-line";
 
   const selectedForecast = detailItem && forecast ? forecast.items.find((f) => f.itemId === detailItem.id) ?? null : null;
@@ -488,54 +488,54 @@ export function InventoryManagement() {
             { label: "Stock value", value: loading ? "…" : formatPeso(summary?.totalStockValue ?? 0), note: "Estimated value on hand" },
             { label: "At-risk items", value: loading ? "…" : String(summary?.atRisk ?? 0), note: "Need attention based on forecast" },
           ].map((card) => (
-            <div key={card.label} className="rounded-2xl border border-line/80 bg-white p-5 shadow-[0_1px_2px_rgba(47,42,38,0.03)]">
-              <p className="font-body text-[12.5px] font-medium text-bark/65 mb-3">{card.label}</p>
+            <div key={card.label} className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+              <p className="font-body text-[14px] font-medium text-[#667085] mb-3">{card.label}</p>
               <p className="text-[28px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-espresso">{card.value}</p>
-              <p className="mt-2.5 font-body text-[12.5px] leading-[1.6] text-bark/60">{card.note}</p>
+              <p className="mt-2.5 font-body text-[14px] leading-[1.6] text-[#667085]">{card.note}</p>
             </div>
           ))}
         </section>
 
         {/* Forecast + quick insight */}
         <section className="grid grid-cols-1 xl:grid-cols-[1.2fr_0.8fr] gap-6">
-          <div className="rounded-2xl border border-line/80 bg-white shadow-[0_1px_2px_rgba(47,42,38,0.03)] p-6 md:p-7">
+          <div className="rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-6 md:p-7">
             <div className="flex items-end justify-between gap-4 mb-5">
               <div>
-                <p className="font-body text-[11.5px] font-medium text-clay mb-1.5">Forecast</p>
+                <p className="font-body text-[13px] font-medium text-clay mb-1.5">Forecast</p>
                 <h2 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] text-espresso">Restock outlook</h2>
-                <p className="mt-2 font-body text-[14px] leading-[1.7] text-bark/65">Based on stock-out usage from the last 14 days. Suggested reorder covers lead time plus a small safety buffer.</p>
+                <p className="mt-2 font-body text-[15px] leading-[1.7] text-[#667085]">Based on stock-out usage from the last 14 days. Suggested reorder covers lead time plus a small safety buffer.</p>
               </div>
             </div>
 
             {loading ? (
               <div className="space-y-3 animate-pulse">
-                {Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-16 rounded-xl bg-[#F3EFE9]" />)}
+                {Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-16 rounded-xl bg-[#F2F4F7]" />)}
               </div>
             ) : atRiskItems.length === 0 ? (
-              <div className="rounded-xl border border-line/70 bg-[#FAF8F4] px-5 py-8 text-center">
-                <p className="font-body text-[16px] font-medium text-espresso">No at-risk items.</p>
-                <p className="mt-2 font-body text-[14px] text-bark/60">Stock levels look healthy based on current usage.</p>
+              <div className="rounded-xl border border-line bg-[#F9FAFB] px-5 py-8 text-center">
+                <p className="font-body text-[17px] font-medium text-espresso">No at-risk items.</p>
+                <p className="mt-2 font-body text-[15px] text-[#667085]">Stock levels look healthy based on current usage.</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {atRiskItems.map((f) => {
                   const maxUsed = Math.max(1, ...f.dailyUsage.map((d) => d.used));
                   return (
-                    <div key={f.itemId} className="rounded-xl border border-line/70 bg-[#FCFBF9] px-4 py-4">
+                    <div key={f.itemId} className="rounded-xl border border-line bg-[#FCFBF9] px-4 py-4">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="font-body text-[14px] text-espresso">{f.name}</p>
-                            <span className={`inline-flex px-2 py-0.5 rounded-full font-body text-[10px] ${riskBadge(f.risk)}`}>{f.risk} risk</span>
+                            <p className="font-body text-[15px] text-espresso">{f.name}</p>
+                            <span className={`inline-flex px-2 py-0.5 rounded-full font-body text-[12px] ${riskBadge(f.risk)}`}>{f.risk} risk</span>
                           </div>
-                          <p className="mt-1 font-body text-[12px] text-bark/60">
+                          <p className="mt-1 font-body text-[14px] text-[#667085]">
                             {formatStock(f.stock)} {f.unit} left · avg {formatStock(f.avgDailyUsage)}/{f.unit} per day
                             {f.daysUntilStockout !== null ? ` · ~${formatStock(f.daysUntilStockout)} days left` : " · no recent usage"}
                           </p>
                         </div>
                         <div className="shrink-0 text-left md:text-right">
-                          <p className="font-body text-[11.5px] text-bark/55">Suggested reorder</p>
-                          <p className="font-body text-[16px] text-espresso mt-1">{f.suggestedReorderQty > 0 ? `${formatStock(f.suggestedReorderQty)} ${f.unit}` : "No reorder needed"}</p>
+                          <p className="font-body text-[13px] text-[#667085]">Suggested reorder</p>
+                          <p className="font-body text-[17px] text-espresso mt-1">{f.suggestedReorderQty > 0 ? `${formatStock(f.suggestedReorderQty)} ${f.unit}` : "No reorder needed"}</p>
                         </div>
                       </div>
                       <div className="mt-3 flex items-end gap-1.5 h-10" aria-label={`7-day usage for ${f.name}`}>
@@ -544,7 +544,7 @@ export function InventoryManagement() {
                             <div className="w-full bg-[#E8DDD0] rounded-[2px] overflow-hidden h-7 flex items-end" title={`${d.label}: ${formatStock(d.used)} ${f.unit}`}>
                               <div className="w-full bg-[#A67C52]/75 rounded-[2px] transition-all" style={{ height: `${Math.max(6, (d.used / maxUsed) * 100)}%`, opacity: d.used === 0 ? 0.25 : 1 }} />
                             </div>
-                            <span className="font-body text-[9px] text-bark/45">{d.label.slice(0, 3)}</span>
+                            <span className="font-body text-[12px] text-[#98A2B3]">{d.label.slice(0, 3)}</span>
                           </div>
                         ))}
                       </div>
@@ -555,41 +555,41 @@ export function InventoryManagement() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-line/80 bg-white shadow-[0_1px_2px_rgba(47,42,38,0.03)] p-6 md:p-7">
-            <p className="font-body text-[11.5px] font-medium text-clay mb-1.5">How forecast works</p>
+          <div className="rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-6 md:p-7">
+            <p className="font-body text-[13px] font-medium text-clay mb-1.5">How forecast works</p>
             <h2 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] text-espresso">Simple, useful planning</h2>
-            <div className="mt-4 space-y-3.5 font-body text-[13.5px] leading-[1.7] text-bark/75">
+            <div className="mt-4 space-y-3.5 font-body text-[15px] leading-[1.7] text-[#475467]">
               <p><span className="text-espresso">Average daily usage</span> is calculated from recorded stock-out movements over the last 14 days.</p>
               <p><span className="text-espresso">Days until stockout</span> estimates how long current stock will last at that pace.</p>
               <p><span className="text-espresso">Suggested reorder</span> covers about 3 lead-time days plus 2 safety days, then tops up to your reorder level.</p>
-              <p className="text-bark/60">Tip: record stock-outs when supplies are used so forecasting stays accurate.</p>
+              <p className="text-[#667085]">Tip: record stock-outs when supplies are used so forecasting stays accurate.</p>
             </div>
-            <div className="mt-6 border-t border-line/70 pt-5 space-y-3">
-              <p className="font-body text-[11.5px] font-medium text-bark/55 mb-0.5">Quick actions</p>
-              <button type="button" onClick={openAdd} className="w-full rounded-[10px] bg-espresso px-4 py-2.5 font-body text-[13px] font-medium text-cream hover:bg-[#3F3731] transition-colors">+ Add inventory item</button>
-              <button type="button" onClick={() => { void refreshAll().then(() => show("success", "Inventory data refreshed.")).catch((e) => show("error", e instanceof Error ? e.message : "Could not refresh.")); }} className="w-full rounded-[10px] border border-line bg-white px-5 py-2.5 font-body text-[13px] font-medium text-bark/75 hover:border-[#CFC7BB] hover:text-espresso transition-colors">Refresh data</button>
+            <div className="mt-6 border-t border-line pt-5 space-y-3">
+              <p className="font-body text-[13px] font-medium text-[#667085] mb-0.5">Quick actions</p>
+              <button type="button" onClick={openAdd} className="w-full rounded-[10px] bg-moss px-4 py-2.5 font-body text-[15px] font-medium text-white hover:bg-[#844C31] transition-colors">+ Add inventory item</button>
+              <button type="button" onClick={() => { void refreshAll().then(() => show("success", "Inventory data refreshed.")).catch((e) => show("error", e instanceof Error ? e.message : "Could not refresh.")); }} className="w-full rounded-[10px] border border-line bg-white px-5 py-2.5 font-body text-[15px] font-medium text-[#475467] hover:border-[#98A2B3] hover:text-espresso transition-colors">Refresh data</button>
             </div>
           </div>
         </section>
 
         {/* Table controls */}
-        <section className="rounded-2xl border border-line/80 bg-white shadow-[0_1px_2px_rgba(47,42,38,0.03)] p-5 md:p-6">
+        <section className="rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-5 md:p-6">
           <div className="flex flex-col gap-5">
             <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 flex-1">
                 <div>
-                  <label htmlFor="inv-search" className="mb-1.5 block font-body text-[12px] font-medium text-bark/65">Search</label>
+                  <label htmlFor="inv-search" className="mb-1.5 block font-body text-[14px] font-medium text-[#667085]">Search</label>
                   <input id="inv-search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, supplier, notes..." className={`${inputBase} ${inputOk}`} />
                 </div>
                 <div>
-                  <label htmlFor="inv-category" className="mb-1.5 block font-body text-[12px] font-medium text-bark/65">Category</label>
+                  <label htmlFor="inv-category" className="mb-1.5 block font-body text-[14px] font-medium text-[#667085]">Category</label>
                   <select id="inv-category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value as "All" | InventoryCategory)} className={`${inputBase} ${inputOk}`}>
                     <option value="All">All categories</option>
                     {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="inv-status" className="mb-1.5 block font-body text-[12px] font-medium text-bark/65">Status</label>
+                  <label htmlFor="inv-status" className="mb-1.5 block font-body text-[14px] font-medium text-[#667085]">Status</label>
                   <select id="inv-status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as "All" | InventoryItem["status"])} className={`${inputBase} ${inputOk}`}>
                     <option value="All">All statuses</option>
                     <option value="In Stock">In Stock</option>
@@ -598,37 +598,37 @@ export function InventoryManagement() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="inv-rows" className="mb-1.5 block font-body text-[12px] font-medium text-bark/65">Rows per page</label>
+                  <label htmlFor="inv-rows" className="mb-1.5 block font-body text-[14px] font-medium text-[#667085]">Rows per page</label>
                   <select id="inv-rows" value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))} className={`${inputBase} ${inputOk}`}>
                     {PAGE_SIZE_OPTIONS.map((n) => <option key={n} value={n}>{n} rows</option>)}
                   </select>
                 </div>
               </div>
-              <button type="button" onClick={openAdd} className="rounded-[10px] bg-espresso px-4 py-2.5 font-body text-[13px] font-medium text-cream hover:bg-[#3F3731] transition-colors shrink-0">+ Add item</button>
+              <button type="button" onClick={openAdd} className="rounded-[10px] bg-moss px-4 py-2.5 font-body text-[15px] font-medium text-white hover:bg-[#844C31] transition-colors shrink-0">+ Add item</button>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 justify-between">
               <div className="flex flex-wrap items-center gap-2">
                 {activeFilters.length > 0 ? (
                   <>
-                    <span className="font-body text-[12px] text-bark/55 mr-1">Active filters:</span>
+                    <span className="font-body text-[14px] text-[#667085] mr-1">Active filters:</span>
                     {activeFilters.map((f) => (
-                      <button key={f.key} type="button" onClick={f.clear} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 font-body text-[12px] text-bark/75 hover:border-[#CFC7BB] hover:text-espresso">
+                      <button key={f.key} type="button" onClick={f.clear} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 font-body text-[14px] text-[#475467] hover:border-[#98A2B3] hover:text-espresso">
                         <span>{f.label}</span><span aria-hidden="true">×</span>
                       </button>
                     ))}
-                    <button type="button" onClick={clearAllFilters} className="font-body text-[12px] text-clay underline decoration-line underline-offset-4 ml-1">Clear all</button>
+                    <button type="button" onClick={clearAllFilters} className="font-body text-[14px] text-clay underline decoration-line underline-offset-4 ml-1">Clear all</button>
                   </>
                 ) : (
-                  <span className="font-body text-[12px] text-bark/45">No active filters.</span>
+                  <span className="font-body text-[14px] text-[#98A2B3]">No active filters.</span>
                 )}
               </div>
 
               <details className="relative">
-                <summary className="list-none cursor-pointer rounded-[10px] border border-line bg-white px-4 py-2 font-body text-[12px] text-bark/75 hover:border-[#CFC7BB] hover:text-espresso">Columns</summary>
+                <summary className="list-none cursor-pointer rounded-[10px] border border-line bg-white px-4 py-2 font-body text-[14px] text-[#475467] hover:border-[#98A2B3] hover:text-espresso">Columns</summary>
                 <div className="absolute right-0 mt-2 w-56 rounded-xl border border-line bg-white p-3 shadow-[0_10px_30px_rgba(47,42,38,0.10)] z-20">
                   {(Object.keys(visibleCols) as Array<keyof typeof visibleCols>).map((key) => (
-                    <label key={key} className="flex items-center gap-2 py-1.5 font-body text-[13px] text-bark/80 capitalize">
+                    <label key={key} className="flex items-center gap-2 py-1.5 font-body text-[15px] text-[#344054] capitalize">
                       <input type="checkbox" checked={visibleCols[key]} onChange={() => colToggle(key)} />
                       <span>{{ category: "Category", stock: "Stock", reorderLevel: "Reorder level", unitCost: "Unit cost", stockValue: "Stock value", status: "Status", updatedAt: "Last updated" }[key]}</span>
                     </label>
@@ -638,10 +638,10 @@ export function InventoryManagement() {
             </div>
 
             {selectedIds.length > 0 && (
-              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DDD6CC] bg-[#F4F1EB] px-4 py-3">
-                <span className="font-body text-[13px] text-espresso">{selectedIds.length} selected</span>
-                <button type="button" onClick={askBulkDelete} className="font-body text-[12px] text-[#A04A3A] hover:underline">Delete selected</button>
-                <button type="button" onClick={() => setSelectedIds([])} className="ml-auto font-body text-[12px] text-bark/55 underline">Clear selection</button>
+              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#E4E7EC] bg-[#F2F4F7] px-4 py-3">
+                <span className="font-body text-[15px] text-espresso">{selectedIds.length} selected</span>
+                <button type="button" onClick={askBulkDelete} className="font-body text-[14px] text-[#A04A3A] hover:underline">Delete selected</button>
+                <button type="button" onClick={() => setSelectedIds([])} className="ml-auto font-body text-[14px] text-[#667085] underline">Clear selection</button>
               </div>
             )}
           </div>
@@ -650,23 +650,23 @@ export function InventoryManagement() {
           <div className="hidden md:block overflow-x-auto mt-5">
             <table className="w-full min-w-[980px] border-collapse">
               <thead>
-                <tr className="border-b border-line/80 text-left bg-[#F8F5F0]">
+                <tr className="border-b border-line text-left bg-[#F9FAFB]">
                   <th className="py-3 px-4 w-12"><input type="checkbox" aria-label="Select all visible rows" checked={allVisibleSelected} onChange={toggleSelectAllVisible} /></th>
-                  <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60"><button type="button" onClick={() => toggleSort("name")} className="inline-flex items-center gap-2 hover:text-espresso">Item <span className="text-[10px]">{sortMark("name")}</span></button></th>
-                  {visibleCols.category && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60"><button type="button" onClick={() => toggleSort("category")} className="inline-flex items-center gap-2 hover:text-espresso">Category <span className="text-[10px]">{sortMark("category")}</span></button></th>}
-                  {visibleCols.stock && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60"><button type="button" onClick={() => toggleSort("stock")} className="inline-flex items-center gap-2 hover:text-espresso">Stock <span className="text-[10px]">{sortMark("stock")}</span></button></th>}
-                  {visibleCols.reorderLevel && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60"><button type="button" onClick={() => toggleSort("reorderLevel")} className="inline-flex items-center gap-2 hover:text-espresso">Reorder <span className="text-[10px]">{sortMark("reorderLevel")}</span></button></th>}
-                  {visibleCols.unitCost && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60"><button type="button" onClick={() => toggleSort("unitCost")} className="inline-flex items-center gap-2 hover:text-espresso">Unit cost <span className="text-[10px]">{sortMark("unitCost")}</span></button></th>}
-                  {visibleCols.stockValue && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">Value</th>}
-                  {visibleCols.status && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60"><button type="button" onClick={() => toggleSort("status")} className="inline-flex items-center gap-2 hover:text-espresso">Status <span className="text-[10px]">{sortMark("status")}</span></button></th>}
-                  {visibleCols.updatedAt && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60"><button type="button" onClick={() => toggleSort("updatedAt")} className="inline-flex items-center gap-2 hover:text-espresso">Updated <span className="text-[10px]">{sortMark("updatedAt")}</span></button></th>}
-                  <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">Actions</th>
+                  <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]"><button type="button" onClick={() => toggleSort("name")} className="inline-flex items-center gap-2 hover:text-espresso">Item <span className="text-[12px]">{sortMark("name")}</span></button></th>
+                  {visibleCols.category && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]"><button type="button" onClick={() => toggleSort("category")} className="inline-flex items-center gap-2 hover:text-espresso">Category <span className="text-[12px]">{sortMark("category")}</span></button></th>}
+                  {visibleCols.stock && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]"><button type="button" onClick={() => toggleSort("stock")} className="inline-flex items-center gap-2 hover:text-espresso">Stock <span className="text-[12px]">{sortMark("stock")}</span></button></th>}
+                  {visibleCols.reorderLevel && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]"><button type="button" onClick={() => toggleSort("reorderLevel")} className="inline-flex items-center gap-2 hover:text-espresso">Reorder <span className="text-[12px]">{sortMark("reorderLevel")}</span></button></th>}
+                  {visibleCols.unitCost && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]"><button type="button" onClick={() => toggleSort("unitCost")} className="inline-flex items-center gap-2 hover:text-espresso">Unit cost <span className="text-[12px]">{sortMark("unitCost")}</span></button></th>}
+                  {visibleCols.stockValue && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">Value</th>}
+                  {visibleCols.status && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]"><button type="button" onClick={() => toggleSort("status")} className="inline-flex items-center gap-2 hover:text-espresso">Status <span className="text-[12px]">{sortMark("status")}</span></button></th>}
+                  {visibleCols.updatedAt && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]"><button type="button" onClick={() => toggleSort("updatedAt")} className="inline-flex items-center gap-2 hover:text-espresso">Updated <span className="text-[12px]">{sortMark("updatedAt")}</span></button></th>}
+                  <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   Array.from({ length: 6 }).map((_, i) => (
-                    <tr key={i} className="border-b border-line/60 animate-pulse">
+                    <tr key={i} className="border-b border-line animate-pulse">
                       <td className="py-4 px-4"><div className="h-4 w-4 bg-line/80" /></td>
                       <td className="py-4 px-4"><div className="h-4 w-40 bg-line/80" /></td>
                       {visibleCols.category && <td className="py-4 px-4"><div className="h-4 w-24 bg-line/80" /></td>}
@@ -682,33 +682,33 @@ export function InventoryManagement() {
                 ) : paged.length === 0 ? (
                   <tr>
                     <td colSpan={10} className="py-14 px-6 text-center">
-                      <p className="font-body text-[16px] font-medium text-espresso">{items.length === 0 ? "No inventory items yet." : "No records found."}</p>
-                      <p className="mt-3 font-body text-[14px] text-bark/60">
+                      <p className="font-body text-[17px] font-medium text-espresso">{items.length === 0 ? "No inventory items yet." : "No records found."}</p>
+                      <p className="mt-3 font-body text-[15px] text-[#667085]">
                         {items.length === 0 ? "Add your first cafe supply to start tracking stock and forecasting." : "Try a different search or filter."}
                       </p>
-                      {items.length > 0 && <button type="button" onClick={clearAllFilters} className="mt-4 font-body text-[13px] text-clay underline underline-offset-4">Clear search and filters</button>}
+                      {items.length > 0 && <button type="button" onClick={clearAllFilters} className="mt-4 font-body text-[15px] text-clay underline underline-offset-4">Clear search and filters</button>}
                     </td>
                   </tr>
                 ) : (
                   paged.map((item) => (
-                    <tr key={item.id} className="border-b border-line/60 last:border-b-0 hover:bg-[#FAF8F4] transition-colors cursor-pointer" onClick={() => setDetailItem(item)}>
+                    <tr key={item.id} className="border-b border-line last:border-b-0 hover:bg-[#F9FAFB] transition-colors cursor-pointer" onClick={() => setDetailItem(item)}>
                       <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label={`Select ${item.name}`} checked={selectedIds.includes(item.id)} onChange={() => toggleSelect(item.id)} /></td>
                       <td className="py-4 px-4">
-                        <p className="font-body text-[14px] text-espresso">{item.name}</p>
-                        <p className="font-body text-[12px] text-bark/55 mt-1 line-clamp-1 max-w-[260px]">{item.supplier ? `Supplier: ${item.supplier}` : item.notes || "No supplier"}</p>
+                        <p className="font-body text-[15px] text-espresso">{item.name}</p>
+                        <p className="font-body text-[14px] text-[#667085] mt-1 line-clamp-1 max-w-[260px]">{item.supplier ? `Supplier: ${item.supplier}` : item.notes || "No supplier"}</p>
                       </td>
-                      {visibleCols.category && <td className="py-4 px-4 font-body text-[14px] text-bark/75">{item.category}</td>}
-                      {visibleCols.stock && <td className="py-4 px-4 font-body text-[14px] text-bark/80 tabular-nums">{formatStock(item.stock)} <span className="text-bark/50 text-[12px]">{item.unit}</span></td>}
-                      {visibleCols.reorderLevel && <td className="py-4 px-4 font-body text-[14px] text-bark/70 tabular-nums">{formatStock(item.reorderLevel)} <span className="text-bark/45 text-[12px]">{item.unit}</span></td>}
-                      {visibleCols.unitCost && <td className="py-4 px-4 font-body text-[14px] text-bark/80 tabular-nums">{formatPeso(item.unitCost)}</td>}
-                      {visibleCols.stockValue && <td className="py-4 px-4 font-body text-[14px] text-bark/80 tabular-nums">{formatPeso(item.stockValue)}</td>}
-                      {visibleCols.status && <td className="py-4 px-4"><span className={`inline-flex items-center px-2.5 py-1 rounded-full font-body text-[11px] ${statusBadge(item.status)}`}>{item.status}</span></td>}
-                      {visibleCols.updatedAt && <td className="py-4 px-4 font-body text-[13px] text-bark/65">{formatDate(item.updatedAt)}</td>}
+                      {visibleCols.category && <td className="py-4 px-4 font-body text-[15px] text-[#475467]">{item.category}</td>}
+                      {visibleCols.stock && <td className="py-4 px-4 font-body text-[15px] text-[#344054] tabular-nums">{formatStock(item.stock)} <span className="text-[#98A2B3] text-[14px]">{item.unit}</span></td>}
+                      {visibleCols.reorderLevel && <td className="py-4 px-4 font-body text-[15px] text-[#475467] tabular-nums">{formatStock(item.reorderLevel)} <span className="text-[#98A2B3] text-[14px]">{item.unit}</span></td>}
+                      {visibleCols.unitCost && <td className="py-4 px-4 font-body text-[15px] text-[#344054] tabular-nums">{formatPeso(item.unitCost)}</td>}
+                      {visibleCols.stockValue && <td className="py-4 px-4 font-body text-[15px] text-[#344054] tabular-nums">{formatPeso(item.stockValue)}</td>}
+                      {visibleCols.status && <td className="py-4 px-4"><span className={`inline-flex items-center px-2.5 py-1 rounded-full font-body text-[13px] ${statusBadge(item.status)}`}>{item.status}</span></td>}
+                      {visibleCols.updatedAt && <td className="py-4 px-4 font-body text-[15px] text-[#667085]">{formatDate(item.updatedAt)}</td>}
                       <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center gap-3">
-                          <button type="button" title="Record stock in/out" onClick={() => openMove(item, "Stock In")} className="font-body text-[12px] text-moss underline underline-offset-4 hover:opacity-80">Move stock</button>
-                          <button type="button" title="Edit item" onClick={() => openEdit(item)} className="font-body text-[12px] text-bark/70 underline underline-offset-4 hover:text-espresso">Edit</button>
-                          <button type="button" title="Delete item" onClick={() => askDelete(item)} className="font-body text-[12px] text-[#A04A3A]/80 underline underline-offset-4 hover:text-[#A04A3A]">Delete</button>
+                          <button type="button" title="Record stock in/out" onClick={() => openMove(item, "Stock In")} className="font-body text-[14px] text-moss underline underline-offset-4 hover:opacity-80">Move stock</button>
+                          <button type="button" title="Edit item" onClick={() => openEdit(item)} className="font-body text-[14px] text-[#475467] underline underline-offset-4 hover:text-espresso">Edit</button>
+                          <button type="button" title="Delete item" onClick={() => askDelete(item)} className="font-body text-[14px] text-[#A04A3A]/80 underline underline-offset-4 hover:text-[#A04A3A]">Delete</button>
                         </div>
                       </td>
                     </tr>
@@ -722,30 +722,30 @@ export function InventoryManagement() {
           <div className="md:hidden mt-4 space-y-3">
             {loading ? (
               Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="rounded-xl border border-line/80 bg-white p-4 animate-pulse space-y-3">
+                <div key={i} className="rounded-xl border border-line bg-white p-4 animate-pulse space-y-3">
                   <div className="h-4 w-2/3 bg-line/80" /><div className="h-3 w-1/2 bg-line/80" /><div className="h-3 w-1/3 bg-line/80" />
                 </div>
               ))
             ) : paged.length === 0 ? (
               <div className="py-10 text-center">
-                <p className="font-body text-[16px] font-medium text-espresso">{items.length === 0 ? "No inventory items yet." : "No records found."}</p>
-                <p className="mt-2 font-body text-[14px] text-bark/60">{items.length === 0 ? "Add your first cafe supply to get started." : "Try a different search or filter."}</p>
-                {items.length > 0 && <button type="button" onClick={clearAllFilters} className="mt-4 font-body text-[13px] text-clay underline underline-offset-4">Clear search and filters</button>}
+                <p className="font-body text-[17px] font-medium text-espresso">{items.length === 0 ? "No inventory items yet." : "No records found."}</p>
+                <p className="mt-2 font-body text-[15px] text-[#667085]">{items.length === 0 ? "Add your first cafe supply to get started." : "Try a different search or filter."}</p>
+                {items.length > 0 && <button type="button" onClick={clearAllFilters} className="mt-4 font-body text-[15px] text-clay underline underline-offset-4">Clear search and filters</button>}
               </div>
             ) : (
               paged.map((item) => (
-                <div key={item.id} className="rounded-xl border border-line/80 bg-[#FDFCFA] p-4" onClick={() => setDetailItem(item)}>
+                <div key={item.id} className="rounded-xl border border-line bg-white p-4" onClick={() => setDetailItem(item)}>
                   <div className="flex items-start gap-3">
                     <input type="checkbox" aria-label={`Select ${item.name}`} checked={selectedIds.includes(item.id)} onChange={() => toggleSelect(item.id)} onClick={(e) => e.stopPropagation()} className="mt-1" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="font-body text-[15px] text-espresso">{item.name}</p>
-                          <p className="mt-1 font-body text-[12px] text-bark/55">{item.category}</p>
+                          <p className="font-body text-[16px] text-espresso">{item.name}</p>
+                          <p className="mt-1 font-body text-[14px] text-[#667085]">{item.category}</p>
                         </div>
-                        <span className={`inline-flex px-2.5 py-1 rounded-full font-body text-[11px] ${statusBadge(item.status)}`}>{item.status}</span>
+                        <span className={`inline-flex px-2.5 py-1 rounded-full font-body text-[13px] ${statusBadge(item.status)}`}>{item.status}</span>
                       </div>
-                      <div className="mt-3 grid grid-cols-2 gap-2 font-body text-[12px] text-bark/70">
+                      <div className="mt-3 grid grid-cols-2 gap-2 font-body text-[14px] text-[#475467]">
                         <p>Stock: <span className="text-espresso">{formatStock(item.stock)} {item.unit}</span></p>
                         <p>Reorder: <span className="text-espresso">{formatStock(item.reorderLevel)} {item.unit}</span></p>
                         <p>Cost: <span className="text-espresso">{formatPeso(item.unitCost)}</span></p>
@@ -754,9 +754,9 @@ export function InventoryManagement() {
                     </div>
                   </div>
                   <div className="mt-4 flex items-center gap-4 flex-wrap" onClick={(e) => e.stopPropagation()}>
-                    <button type="button" onClick={() => openMove(item, "Stock In")} className="font-body text-[12px] text-moss underline underline-offset-4">Move stock</button>
-                    <button type="button" onClick={() => openEdit(item)} className="font-body text-[12px] text-bark/75 underline underline-offset-4">Edit</button>
-                    <button type="button" onClick={() => askDelete(item)} className="font-body text-[12px] text-[#A04A3A]/85 underline underline-offset-4">Delete</button>
+                    <button type="button" onClick={() => openMove(item, "Stock In")} className="font-body text-[14px] text-moss underline underline-offset-4">Move stock</button>
+                    <button type="button" onClick={() => openEdit(item)} className="font-body text-[14px] text-[#475467] underline underline-offset-4">Edit</button>
+                    <button type="button" onClick={() => askDelete(item)} className="font-body text-[14px] text-[#A04A3A]/85 underline underline-offset-4">Delete</button>
                   </div>
                 </div>
               ))
@@ -764,55 +764,55 @@ export function InventoryManagement() {
           </div>
 
           {/* Pagination */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-4 pt-4 border-t border-line/80">
-            <p className="font-body text-[13px] text-bark/65">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-4 pt-4 border-t border-line">
+            <p className="font-body text-[15px] text-[#667085]">
               Showing {filtered.length === 0 ? 0 : (safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filtered.length)} of {filtered.length} items
             </p>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1} className="rounded-[9px] border border-line bg-white px-3 py-2 font-body text-[12px] text-bark/75 disabled:opacity-40 hover:border-[#CFC7BB] hover:text-espresso">Previous</button>
-              <span className="font-body text-[13px] text-bark/70 px-2">Page {safePage} of {totalPages}</span>
-              <button type="button" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={safePage === totalPages} className="rounded-[9px] border border-line bg-white px-3 py-2 font-body text-[12px] text-bark/75 disabled:opacity-40 hover:border-[#CFC7BB] hover:text-espresso">Next</button>
+              <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1} className="rounded-[9px] border border-line bg-white px-3 py-2 font-body text-[14px] text-[#475467] disabled:opacity-40 hover:border-[#98A2B3] hover:text-espresso">Previous</button>
+              <span className="font-body text-[15px] text-[#475467] px-2">Page {safePage} of {totalPages}</span>
+              <button type="button" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={safePage === totalPages} className="rounded-[9px] border border-line bg-white px-3 py-2 font-body text-[14px] text-[#475467] disabled:opacity-40 hover:border-[#98A2B3] hover:text-espresso">Next</button>
             </div>
           </div>
         </section>
 
         {/* Movement history */}
-        <section className="rounded-2xl border border-line/80 bg-white shadow-[0_1px_2px_rgba(47,42,38,0.03)] p-6 md:p-7">
+        <section className="rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] p-6 md:p-7">
           <div className="flex items-end justify-between gap-4 mb-5">
             <div>
-              <p className="font-body text-[11.5px] font-medium text-clay mb-1.5">History</p>
+              <p className="font-body text-[13px] font-medium text-clay mb-1.5">History</p>
               <h2 className="text-[18px] font-semibold leading-snug tracking-[-0.01em] text-espresso">Recent stock movements</h2>
             </div>
-            <p className="font-body text-[12px] text-bark/55">Latest 8 records</p>
+            <p className="font-body text-[14px] text-[#667085]">Latest 8 records</p>
           </div>
           {loading ? (
-            <div className="space-y-2 animate-pulse">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-10 rounded-lg bg-[#F3EFE9]" />)}</div>
+            <div className="space-y-2 animate-pulse">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-10 rounded-lg bg-[#F2F4F7]" />)}</div>
           ) : movements.length === 0 ? (
-            <p className="font-body text-[13px] text-bark/60">No stock movements recorded yet.</p>
+            <p className="font-body text-[15px] text-[#667085]">No stock movements recorded yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse">
                 <thead>
                   <tr className="border-b border-line text-left">
-                    <th className="py-3 pr-4 font-body text-[11.5px] font-medium text-bark/60">Date</th>
-                    <th className="py-3 pr-4 font-body text-[11.5px] font-medium text-bark/60">Item</th>
-                    <th className="py-3 pr-4 font-body text-[11.5px] font-medium text-bark/60">Type</th>
-                    <th className="py-3 pr-4 font-body text-[11.5px] font-medium text-bark/60">Qty</th>
-                    <th className="py-3 pr-4 font-body text-[11.5px] font-medium text-bark/60">Stock change</th>
-                    <th className="py-3 font-body text-[11.5px] font-medium text-bark/60">Reason</th>
+                    <th className="py-3 pr-4 font-body text-[13px] font-medium text-[#667085]">Date</th>
+                    <th className="py-3 pr-4 font-body text-[13px] font-medium text-[#667085]">Item</th>
+                    <th className="py-3 pr-4 font-body text-[13px] font-medium text-[#667085]">Type</th>
+                    <th className="py-3 pr-4 font-body text-[13px] font-medium text-[#667085]">Qty</th>
+                    <th className="py-3 pr-4 font-body text-[13px] font-medium text-[#667085]">Stock change</th>
+                    <th className="py-3 font-body text-[13px] font-medium text-[#667085]">Reason</th>
                   </tr>
                 </thead>
                 <tbody>
                   {movements.slice(0, 8).map((m) => (
-                    <tr key={m.id} className="border-b border-line/60 last:border-b-0 hover:bg-[#FAF8F4] transition-colors">
-                      <td className="py-3 pr-4 font-body text-[13px] text-bark/70">{formatDateTime(m.createdAt)}</td>
-                      <td className="py-3 pr-4 font-body text-[13px] text-espresso">{m.itemName}</td>
+                    <tr key={m.id} className="border-b border-line last:border-b-0 hover:bg-[#F9FAFB] transition-colors">
+                      <td className="py-3 pr-4 font-body text-[15px] text-[#475467]">{formatDateTime(m.createdAt)}</td>
+                      <td className="py-3 pr-4 font-body text-[15px] text-espresso">{m.itemName}</td>
                       <td className="py-3 pr-4">
-                        <span className={`inline-flex px-2 py-0.5 rounded-full font-body text-[11px] ${m.type === "Stock In" ? "bg-[#EDF4E8] text-[#557245]" : m.type === "Stock Out" ? "bg-[#F6ECEA] text-[#A04A3A]" : "bg-[#F2EFEA] text-[#6A5A3A]"}`}>{m.type}</span>
+                        <span className={`inline-flex px-2 py-0.5 rounded-full font-body text-[13px] ${m.type === "Stock In" ? "bg-[#EDF4E8] text-[#557245]" : m.type === "Stock Out" ? "bg-[#F6ECEA] text-[#A04A3A]" : "bg-[#FFFAEB] text-[#B54708]"}`}>{m.type}</span>
                       </td>
-                      <td className="py-3 pr-4 font-body text-[13px] text-bark/80 tabular-nums">{formatStock(m.quantity)}</td>
-                      <td className="py-3 pr-4 font-body text-[13px] text-bark/70 tabular-nums">{formatStock(m.stockBefore)} → {formatStock(m.stockAfter)}</td>
-                      <td className="py-3 font-body text-[13px] text-bark/65">{m.reason || "-"}</td>
+                      <td className="py-3 pr-4 font-body text-[15px] text-[#344054] tabular-nums">{formatStock(m.quantity)}</td>
+                      <td className="py-3 pr-4 font-body text-[15px] text-[#475467] tabular-nums">{formatStock(m.stockBefore)} → {formatStock(m.stockAfter)}</td>
+                      <td className="py-3 font-body text-[15px] text-[#667085]">{m.reason || "-"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -825,64 +825,64 @@ export function InventoryManagement() {
       {/* Add/Edit Modal */}
       <Modal open={formOpen} title={editing ? "Edit inventory item" : "Add inventory item"} onClose={closeForm} wide>
         <form onSubmit={submitItem} noValidate className="space-y-5">
-          {draftNotice && <p className="font-body text-[12px] text-[#6A5A3A] bg-[#FBF8EE] border border-[#E8DCC8] px-3 py-2">{draftNotice}</p>}
+          {draftNotice && <p className="font-body text-[14px] text-[#B54708] bg-[#FBF8EE] border border-[#E8DCC8] px-3 py-2">{draftNotice}</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label htmlFor="inv-name" className="block mb-2 font-body text-[12px] text-bark/70">Item name</label>
+              <label htmlFor="inv-name" className="block mb-2 font-body text-[14px] text-[#475467]">Item name</label>
               <input id="inv-name" value={form.name} onChange={(e) => setField("name", sanitizeNameLike(e.target.value))} onBlur={() => onBlur("name")} className={`${inputBase} ${touched.name && errors.name ? inputErr : inputOk}`} placeholder="e.g. Fresh Milk" />
-              {touched.name && errors.name && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.name}</p>}
+              {touched.name && errors.name && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.name}</p>}
             </div>
             <div>
-              <label htmlFor="inv-cat" className="block mb-2 font-body text-[12px] text-bark/70">Category</label>
+              <label htmlFor="inv-cat" className="block mb-2 font-body text-[14px] text-[#475467]">Category</label>
               <select id="inv-cat" value={form.category} onChange={(e) => setField("category", e.target.value as InventoryCategory | "")} onBlur={() => onBlur("category")} className={`${inputBase} ${touched.category && errors.category ? inputErr : inputOk}`}>
                 <option value="">Select category</option>
                 {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
-              {touched.category && errors.category && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.category}</p>}
+              {touched.category && errors.category && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.category}</p>}
             </div>
             <div>
-              <label htmlFor="inv-unit" className="block mb-2 font-body text-[12px] text-bark/70">Unit</label>
+              <label htmlFor="inv-unit" className="block mb-2 font-body text-[14px] text-[#475467]">Unit</label>
               <select id="inv-unit" value={form.unit} onChange={(e) => setField("unit", e.target.value as InventoryUnit | "")} onBlur={() => onBlur("unit")} className={`${inputBase} ${touched.unit && errors.unit ? inputErr : inputOk}`}>
                 <option value="">Select unit</option>
                 {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
               </select>
-              {touched.unit && errors.unit && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.unit}</p>}
+              {touched.unit && errors.unit && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.unit}</p>}
             </div>
             <div>
-              <label htmlFor="inv-stock" className="block mb-2 font-body text-[12px] text-bark/70">Current stock</label>
+              <label htmlFor="inv-stock" className="block mb-2 font-body text-[14px] text-[#475467]">Current stock</label>
               <input id="inv-stock" inputMode="decimal" value={form.stock} onChange={(e) => setField("stock", normalizeDecimal(e.target.value))} onBlur={() => onBlur("stock")} className={`${inputBase} ${touched.stock && errors.stock ? inputErr : inputOk}`} placeholder="0" />
-              {touched.stock && errors.stock && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.stock}</p>}
+              {touched.stock && errors.stock && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.stock}</p>}
             </div>
             <div>
-              <label htmlFor="inv-reorder" className="block mb-2 font-body text-[12px] text-bark/70">Reorder level</label>
+              <label htmlFor="inv-reorder" className="block mb-2 font-body text-[14px] text-[#475467]">Reorder level</label>
               <input id="inv-reorder" inputMode="decimal" value={form.reorderLevel} onChange={(e) => setField("reorderLevel", normalizeDecimal(e.target.value))} onBlur={() => onBlur("reorderLevel")} className={`${inputBase} ${touched.reorderLevel && errors.reorderLevel ? inputErr : inputOk}`} placeholder="0" />
-              <p className="mt-2 font-body text-[11px] text-bark/45">Item is marked low stock when stock is at or below this level.</p>
-              {touched.reorderLevel && errors.reorderLevel && <p className="mt-1 font-body text-[12px] text-[#A04A3A]">{errors.reorderLevel}</p>}
+              <p className="mt-2 font-body text-[13px] text-[#98A2B3]">Item is marked low stock when stock is at or below this level.</p>
+              {touched.reorderLevel && errors.reorderLevel && <p className="mt-1 font-body text-[14px] text-[#A04A3A]">{errors.reorderLevel}</p>}
             </div>
             <div>
-              <label htmlFor="inv-cost" className="block mb-2 font-body text-[12px] text-bark/70">Unit cost (PHP)</label>
+              <label htmlFor="inv-cost" className="block mb-2 font-body text-[14px] text-[#475467]">Unit cost (PHP)</label>
               <input id="inv-cost" inputMode="decimal" value={form.unitCost} onChange={(e) => setField("unitCost", normalizeDecimal(e.target.value))} onBlur={() => onBlur("unitCost")} className={`${inputBase} ${touched.unitCost && errors.unitCost ? inputErr : inputOk}`} placeholder="0.00" />
-              {touched.unitCost && errors.unitCost && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.unitCost}</p>}
+              {touched.unitCost && errors.unitCost && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.unitCost}</p>}
             </div>
           </div>
           <div>
-            <label htmlFor="inv-supplier" className="block mb-2 font-body text-[12px] text-bark/70">Supplier <span className="normal-case tracking-normal text-bark/45">(optional)</span></label>
+            <label htmlFor="inv-supplier" className="block mb-2 font-body text-[14px] text-[#475467]">Supplier <span className="normal-case tracking-normal text-[#98A2B3]">(optional)</span></label>
             <input id="inv-supplier" value={form.supplier} onChange={(e) => setField("supplier", e.target.value.replace(/[^A-Za-z0-9\s\-'().,&]/g, "").replace(/\s{2,}/g, " ").replace(/^\s+/, ""))} onBlur={() => onBlur("supplier")} className={`${inputBase} ${touched.supplier && errors.supplier ? inputErr : inputOk}`} placeholder="e.g. Local Dairy Co." />
-            {touched.supplier && errors.supplier && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.supplier}</p>}
+            {touched.supplier && errors.supplier && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.supplier}</p>}
           </div>
           <div>
-            <label htmlFor="inv-notes" className="block mb-2 font-body text-[12px] text-bark/70">Notes <span className="normal-case tracking-normal text-bark/45">(optional)</span></label>
+            <label htmlFor="inv-notes" className="block mb-2 font-body text-[14px] text-[#475467]">Notes <span className="normal-case tracking-normal text-[#98A2B3]">(optional)</span></label>
             <textarea id="inv-notes" rows={3} value={form.notes} onChange={(e) => setField("notes", e.target.value)} onBlur={() => onBlur("notes")} className={`${inputBase} ${touched.notes && errors.notes ? inputErr : inputOk} resize-y`} placeholder="Any useful detail about this item" />
             <div className="mt-2 flex justify-between gap-4">
-              {touched.notes && errors.notes ? <p className="font-body text-[12px] text-[#A04A3A]">{errors.notes}</p> : <span />}
-              <p className="font-body text-[11px] text-bark/45">{form.notes.length}/200</p>
+              {touched.notes && errors.notes ? <p className="font-body text-[14px] text-[#A04A3A]">{errors.notes}</p> : <span />}
+              <p className="font-body text-[13px] text-[#98A2B3]">{form.notes.length}/200</p>
             </div>
           </div>
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-line/70 flex-wrap">
-            <p className="font-body text-[11px] text-bark/45">Draft is saved automatically while you type.</p>
+          <div className="flex items-center justify-between gap-3 pt-2 border-t border-line flex-wrap">
+            <p className="font-body text-[13px] text-[#98A2B3]">Draft is saved automatically while you type.</p>
             <div className="flex items-center gap-3">
-              <button type="button" onClick={closeForm} className="px-5 py-3 font-body text-[12px] text-bark/70 hover:text-espresso transition-colors">Cancel</button>
-              <button type="submit" disabled={saving} className="rounded-[10px] bg-espresso px-5 py-2.5 font-body text-[13px] font-medium text-cream hover:bg-[#3F3731] transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+              <button type="button" onClick={closeForm} className="px-5 py-3 font-body text-[14px] text-[#475467] hover:text-espresso transition-colors">Cancel</button>
+              <button type="submit" disabled={saving} className="rounded-[10px] bg-moss px-5 py-2.5 font-body text-[15px] font-medium text-white hover:bg-[#844C31] transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
                 {saving ? "Saving..." : editing ? "Save changes" : "Add item"}
               </button>
             </div>
@@ -894,36 +894,36 @@ export function InventoryManagement() {
       <Modal open={moveOpen} title={moveTarget ? `Move stock: ${moveTarget.name}` : "Move stock"} onClose={() => { if (!moving) setMoveOpen(false); }}>
         {moveTarget && (
           <form onSubmit={submitMove} noValidate className="space-y-5">
-            <div className="rounded-xl border border-line/70 bg-[#FAF8F4] px-4 py-3 font-body text-[13px] text-bark/75">
+            <div className="rounded-xl border border-line bg-[#F9FAFB] px-4 py-3 font-body text-[15px] text-[#475467]">
               Current stock: <span className="text-espresso font-medium">{formatStock(moveTarget.stock)} {moveTarget.unit}</span>
             </div>
             <div>
-              <label htmlFor="move-type" className="block mb-2 font-body text-[12px] text-bark/70">Movement type</label>
+              <label htmlFor="move-type" className="block mb-2 font-body text-[14px] text-[#475467]">Movement type</label>
               <select id="move-type" value={moveForm.type} onChange={(e) => setMoveField("type", e.target.value as MovementType)} className={`${inputBase} ${inputOk}`}>
                 <option value="Stock In">Stock In (add stock)</option>
                 <option value="Stock Out">Stock Out (used/sold/wasted)</option>
                 <option value="Adjustment">Adjustment (set counted stock)</option>
               </select>
-              <p className="mt-2 font-body text-[11px] text-bark/50">
+              <p className="mt-2 font-body text-[13px] text-[#98A2B3]">
                 {moveForm.type === "Adjustment" ? "Enter the actual counted stock level." : moveForm.type === "Stock In" ? "Enter quantity to add." : "Enter quantity to remove."}
               </p>
             </div>
             <div>
-              <label htmlFor="move-qty" className="block mb-2 font-body text-[12px] text-bark/70">{moveForm.type === "Adjustment" ? "Counted stock" : "Quantity"}</label>
+              <label htmlFor="move-qty" className="block mb-2 font-body text-[14px] text-[#475467]">{moveForm.type === "Adjustment" ? "Counted stock" : "Quantity"}</label>
               <input id="move-qty" inputMode="decimal" value={moveForm.quantity} onChange={(e) => setMoveField("quantity", normalizeDecimal(e.target.value))} onBlur={() => onMoveBlur("quantity")} className={`${inputBase} ${moveTouched.quantity && moveErrors.quantity ? inputErr : inputOk}`} placeholder="0" />
-              {moveTouched.quantity && moveErrors.quantity && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{moveErrors.quantity}</p>}
+              {moveTouched.quantity && moveErrors.quantity && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{moveErrors.quantity}</p>}
             </div>
             <div>
-              <label htmlFor="move-reason" className="block mb-2 font-body text-[12px] text-bark/70">Reason <span className="normal-case tracking-normal text-bark/45">(optional)</span></label>
+              <label htmlFor="move-reason" className="block mb-2 font-body text-[14px] text-[#475467]">Reason <span className="normal-case tracking-normal text-[#98A2B3]">(optional)</span></label>
               <input id="move-reason" value={moveForm.reason} onChange={(e) => setMoveField("reason", e.target.value)} onBlur={() => onMoveBlur("reason")} className={`${inputBase} ${moveTouched.reason && moveErrors.reason ? inputErr : inputOk}`} placeholder={moveForm.type === "Stock In" ? "e.g. Delivery received" : moveForm.type === "Stock Out" ? "e.g. Daily usage" : "e.g. Manual count"} />
               <div className="mt-2 flex justify-between gap-4">
-                {moveTouched.reason && moveErrors.reason ? <p className="font-body text-[12px] text-[#A04A3A]">{moveErrors.reason}</p> : <span />}
-                <p className="font-body text-[11px] text-bark/45">{moveForm.reason.length}/120</p>
+                {moveTouched.reason && moveErrors.reason ? <p className="font-body text-[14px] text-[#A04A3A]">{moveErrors.reason}</p> : <span />}
+                <p className="font-body text-[13px] text-[#98A2B3]">{moveForm.reason.length}/120</p>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-3 pt-2 border-t border-line/70">
-              <button type="button" onClick={() => { if (!moving) setMoveOpen(false); }} className="px-5 py-3 font-body text-[12px] text-bark/70 hover:text-espresso transition-colors">Cancel</button>
-              <button type="submit" disabled={moving} className="rounded-[10px] bg-espresso px-5 py-2.5 font-body text-[13px] font-medium text-cream hover:bg-[#3F3731] transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+            <div className="flex items-center justify-end gap-3 pt-2 border-t border-line">
+              <button type="button" onClick={() => { if (!moving) setMoveOpen(false); }} className="px-5 py-3 font-body text-[14px] text-[#475467] hover:text-espresso transition-colors">Cancel</button>
+              <button type="submit" disabled={moving} className="rounded-[10px] bg-moss px-5 py-2.5 font-body text-[15px] font-medium text-white hover:bg-[#844C31] transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
                 {moving ? "Saving..." : "Record movement"}
               </button>
             </div>
@@ -938,59 +938,59 @@ export function InventoryManagement() {
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
               <div>
                 <p className="text-[20px] font-semibold leading-snug tracking-[-0.01em] text-espresso">{detailItem.name}</p>
-                <p className="mt-2 font-body text-[14px] text-bark/65">{detailItem.notes || "No notes."}</p>
+                <p className="mt-2 font-body text-[15px] text-[#667085]">{detailItem.notes || "No notes."}</p>
               </div>
-              <span className={`inline-flex self-start px-3 py-1.5 rounded-full font-body text-[12px] ${statusBadge(detailItem.status)}`}>{detailItem.status}</span>
+              <span className={`inline-flex self-start px-3 py-1.5 rounded-full font-body text-[14px] ${statusBadge(detailItem.status)}`}>{detailItem.status}</span>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-body text-[13.5px]">
-              <div><p className="text-[11.5px] text-bark/55 mb-0.5">Category</p><p className="text-espresso">{detailItem.category}</p></div>
-              <div><p className="text-[11.5px] text-bark/55 mb-0.5">Stock</p><p className="text-espresso tabular-nums">{formatStock(detailItem.stock)} {detailItem.unit}</p></div>
-              <div><p className="text-[11.5px] text-bark/55 mb-0.5">Reorder level</p><p className="text-espresso tabular-nums">{formatStock(detailItem.reorderLevel)} {detailItem.unit}</p></div>
-              <div><p className="text-[11.5px] text-bark/55 mb-0.5">Unit cost</p><p className="text-espresso tabular-nums">{formatPeso(detailItem.unitCost)}</p></div>
-              <div><p className="text-[11.5px] text-bark/55 mb-0.5">Stock value</p><p className="text-espresso tabular-nums">{formatPeso(detailItem.stockValue)}</p></div>
-              <div><p className="text-[11.5px] text-bark/55 mb-0.5">Supplier</p><p className="text-espresso">{detailItem.supplier || "-"}</p></div>
-              <div><p className="text-[11.5px] text-bark/55 mb-0.5">Last updated</p><p className="text-espresso">{formatDateTime(detailItem.updatedAt)}</p></div>
-              <div><p className="text-[11.5px] text-bark/55 mb-0.5">Date added</p><p className="text-espresso">{formatDate(detailItem.createdAt)}</p></div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-body text-[15px]">
+              <div><p className="text-[13px] text-[#667085] mb-0.5">Category</p><p className="text-espresso">{detailItem.category}</p></div>
+              <div><p className="text-[13px] text-[#667085] mb-0.5">Stock</p><p className="text-espresso tabular-nums">{formatStock(detailItem.stock)} {detailItem.unit}</p></div>
+              <div><p className="text-[13px] text-[#667085] mb-0.5">Reorder level</p><p className="text-espresso tabular-nums">{formatStock(detailItem.reorderLevel)} {detailItem.unit}</p></div>
+              <div><p className="text-[13px] text-[#667085] mb-0.5">Unit cost</p><p className="text-espresso tabular-nums">{formatPeso(detailItem.unitCost)}</p></div>
+              <div><p className="text-[13px] text-[#667085] mb-0.5">Stock value</p><p className="text-espresso tabular-nums">{formatPeso(detailItem.stockValue)}</p></div>
+              <div><p className="text-[13px] text-[#667085] mb-0.5">Supplier</p><p className="text-espresso">{detailItem.supplier || "-"}</p></div>
+              <div><p className="text-[13px] text-[#667085] mb-0.5">Last updated</p><p className="text-espresso">{formatDateTime(detailItem.updatedAt)}</p></div>
+              <div><p className="text-[13px] text-[#667085] mb-0.5">Date added</p><p className="text-espresso">{formatDate(detailItem.createdAt)}</p></div>
             </div>
 
-            <div className="rounded-xl border border-line/70 bg-[#FAF8F4] p-4">
-              <p className="font-body text-[11.5px] font-medium text-bark/55 mb-3">Forecast snapshot</p>
+            <div className="rounded-xl border border-line bg-[#F9FAFB] p-4">
+              <p className="font-body text-[13px] font-medium text-[#667085] mb-3">Forecast snapshot</p>
               {selectedForecast ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-body text-[13px]">
-                  <div><p className="text-bark/55">Avg daily usage</p><p className="text-espresso mt-1">{formatStock(selectedForecast.avgDailyUsage)} {detailItem.unit} / day</p></div>
-                  <div><p className="text-bark/55">Days until stockout</p><p className="text-espresso mt-1">{selectedForecast.daysUntilStockout !== null ? `${formatStock(selectedForecast.daysUntilStockout)} days` : "No usage data"}</p></div>
-                  <div><p className="text-bark/55">Suggested reorder</p><p className="text-espresso mt-1">{selectedForecast.suggestedReorderQty > 0 ? `${formatStock(selectedForecast.suggestedReorderQty)} ${detailItem.unit}` : "No reorder needed"}</p></div>
-                  <div><p className="text-bark/55">Risk level</p><p className="mt-1"><span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] ${riskBadge(selectedForecast.risk)}`}>{selectedForecast.risk}</span></p></div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-body text-[15px]">
+                  <div><p className="text-[#667085]">Avg daily usage</p><p className="text-espresso mt-1">{formatStock(selectedForecast.avgDailyUsage)} {detailItem.unit} / day</p></div>
+                  <div><p className="text-[#667085]">Days until stockout</p><p className="text-espresso mt-1">{selectedForecast.daysUntilStockout !== null ? `${formatStock(selectedForecast.daysUntilStockout)} days` : "No usage data"}</p></div>
+                  <div><p className="text-[#667085]">Suggested reorder</p><p className="text-espresso mt-1">{selectedForecast.suggestedReorderQty > 0 ? `${formatStock(selectedForecast.suggestedReorderQty)} ${detailItem.unit}` : "No reorder needed"}</p></div>
+                  <div><p className="text-[#667085]">Risk level</p><p className="mt-1"><span className={`inline-flex px-2 py-0.5 rounded-full text-[13px] ${riskBadge(selectedForecast.risk)}`}>{selectedForecast.risk}</span></p></div>
                 </div>
               ) : (
-                <p className="font-body text-[13px] text-bark/60">Forecast data is not available for this item yet.</p>
+                <p className="font-body text-[15px] text-[#667085]">Forecast data is not available for this item yet.</p>
               )}
             </div>
 
             <div>
-              <p className="font-body text-[11.5px] font-medium text-bark/55 mb-3">Recent movements</p>
+              <p className="font-body text-[13px] font-medium text-[#667085] mb-3">Recent movements</p>
               {detailMovements.length === 0 ? (
-                <p className="font-body text-[13px] text-bark/60">No movements recorded for this item yet.</p>
+                <p className="font-body text-[15px] text-[#667085]">No movements recorded for this item yet.</p>
               ) : (
                 <div className="space-y-2">
                   {detailMovements.map((m) => (
-                    <div key={m.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-line/60 pb-2 font-body text-[13px]">
+                    <div key={m.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2 font-body text-[15px]">
                       <div className="flex items-center gap-2">
-                        <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] ${m.type === "Stock In" ? "bg-[#EDF4E8] text-[#557245]" : m.type === "Stock Out" ? "bg-[#F6ECEA] text-[#A04A3A]" : "bg-[#F2EFEA] text-[#6A5A3A]"}`}>{m.type}</span>
-                        <span className="text-bark/75">{m.reason || "-"}</span>
+                        <span className={`inline-flex px-2 py-0.5 rounded-full text-[13px] ${m.type === "Stock In" ? "bg-[#EDF4E8] text-[#557245]" : m.type === "Stock Out" ? "bg-[#F6ECEA] text-[#A04A3A]" : "bg-[#FFFAEB] text-[#B54708]"}`}>{m.type}</span>
+                        <span className="text-[#475467]">{m.reason || "-"}</span>
                       </div>
-                      <div className="text-bark/65 tabular-nums">{formatStock(m.stockBefore)} → {formatStock(m.stockAfter)} <span className="text-bark/45">({formatDateTime(m.createdAt)})</span></div>
+                      <div className="text-[#667085] tabular-nums">{formatStock(m.stockBefore)} → {formatStock(m.stockAfter)} <span className="text-[#98A2B3]">({formatDateTime(m.createdAt)})</span></div>
                     </div>
                   ))}
                 </div>
               )}
             </div>
 
-            <div className="flex gap-3 pt-2 border-t border-line/70 flex-wrap">
-              <button type="button" onClick={() => { openMove(detailItem, "Stock In"); setDetailItem(null); }} className="rounded-[10px] bg-espresso px-4 py-2.5 font-body text-[13px] font-medium text-cream hover:bg-[#3F3731] transition-colors">Record movement</button>
-              <button type="button" onClick={() => { openEdit(detailItem); setDetailItem(null); }} className="rounded-[10px] border border-line bg-white px-4 py-2.5 font-body text-[13px] text-bark/75 hover:border-[#CFC7BB] hover:text-espresso transition-colors">Edit</button>
-              <button type="button" onClick={() => setDetailItem(null)} className="px-4 py-2.5 font-body text-[13px] text-bark/65 hover:text-espresso">Close</button>
+            <div className="flex gap-3 pt-2 border-t border-line flex-wrap">
+              <button type="button" onClick={() => { openMove(detailItem, "Stock In"); setDetailItem(null); }} className="rounded-[10px] bg-moss px-4 py-2.5 font-body text-[15px] font-medium text-white hover:bg-[#844C31] transition-colors">Record movement</button>
+              <button type="button" onClick={() => { openEdit(detailItem); setDetailItem(null); }} className="rounded-[10px] border border-line bg-white px-4 py-2.5 font-body text-[15px] text-[#475467] hover:border-[#98A2B3] hover:text-espresso transition-colors">Edit</button>
+              <button type="button" onClick={() => setDetailItem(null)} className="px-4 py-2.5 font-body text-[15px] text-[#667085] hover:text-espresso">Close</button>
             </div>
           </div>
         )}
@@ -998,10 +998,10 @@ export function InventoryManagement() {
 
       {/* Confirm modal */}
       <Modal open={confirm.open} title={confirm.title} onClose={() => { if (!confirming) setConfirm((c) => ({ ...c, open: false })); }}>
-        <p className="font-body text-[15px] leading-[1.8] text-bark/80">{confirm.message}</p>
+        <p className="font-body text-[16px] leading-[1.8] text-[#344054]">{confirm.message}</p>
         <div className="mt-8 flex items-center justify-end gap-3">
-          <button type="button" onClick={() => setConfirm((c) => ({ ...c, open: false }))} disabled={confirming} className="px-5 py-3 font-body text-[12px] text-bark/70 hover:text-espresso disabled:opacity-50">Cancel</button>
-          <button type="button" onClick={runConfirm} disabled={confirming} className="bg-[#A04A3A] px-5 py-3 font-body text-[12px] text-cream hover:bg-[#8F3D2E] transition-colors disabled:opacity-60">
+          <button type="button" onClick={() => setConfirm((c) => ({ ...c, open: false }))} disabled={confirming} className="px-5 py-3 font-body text-[14px] text-[#475467] hover:text-espresso disabled:opacity-50">Cancel</button>
+          <button type="button" onClick={runConfirm} disabled={confirming} className="bg-[#A04A3A] px-5 py-3 font-body text-[14px] text-white hover:bg-[#8F3D2E] transition-colors disabled:opacity-60">
             {confirming ? "Processing..." : "Confirm"}
           </button>
         </div>

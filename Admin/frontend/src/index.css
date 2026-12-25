@@ -1,15 +1,22 @@
 ﻿@import "tailwindcss";
 
+/*
+ * Admin UI based on TailAdmin (free Tailwind CSS admin dashboard template)
+ * https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template (MIT)
+ * Adapted to Hiraya Cafe's React + Vite + Tailwind v4 setup.
+ */
 @theme {
-  --color-cream: #F4F1EC;
-  --color-espresso: #302A26;
-  --color-bark: #655C55;
-  --color-moss: #5F7858;
-  --color-clay: #A1735A;
-  --color-sand: #EFE9E0;
-  --color-line: #E6DFD6;
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  /* TailAdmin-inspired neutral layout + warm copper accent (mapped to existing token names) */
+  --color-cream: #F9FAFB;   /* gray-50 page background */
+  --color-espresso: #1D2939; /* gray-800 primary text */
+  --color-bark: #667085;     /* gray-500 secondary text */
+  --color-moss: #9A5A3A;     /* primary accent (warm copper) */
+  --color-clay: #9A5A3A;     /* accent (links/actions) */
+  --color-sand: #F2F4F7;     /* gray-100 soft surface */
+  --color-line: #E4E7EC;     /* gray-200 borders */
+  --color-white: #FFFFFF;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body: "Outfit", system-ui, sans-serif;
 }
 
 :root {
@@ -23,8 +30,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
   background: var(--color-cream);
   color: var(--color-espresso);
   -webkit-font-smoothing: antialiased;
@@ -38,8 +45,8 @@ img {
 }
 
 ::selection {
-  background: #DCD4C9;
-  color: #302A26;
+  background: #EED6C8;
+  color: #1D2939;
 }
 
 @layer base {
@@ -84,25 +91,26 @@ img {
   select:focus-visible,
   textarea:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(95, 120, 88, 0.16);
+    box-shadow: 0 0 0 3px rgba(154, 90, 58, 0.12);
+    border-color: #C47A58;
   }
 
   button:focus-visible,
   a:focus-visible,
   summary:focus-visible {
-    outline: 2px solid rgba(95, 120, 88, 0.5);
+    outline: 2px solid rgba(154, 90, 58, 0.45);
     outline-offset: 2px;
   }
 
   input::placeholder,
   textarea::placeholder {
-    color: #ABA198;
+    color: #98A2B3;
   }
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #D2C9BE transparent;
+  scrollbar-color: #D0D5DD transparent;
 }
 
 *::-webkit-scrollbar {
@@ -111,7 +119,7 @@ img {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #D8D0C5;
+  background: #D0D5DD;
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;

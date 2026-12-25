@@ -23,7 +23,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: var(--color-cream);
+  background: #F6F6F3;
   color: var(--color-espresso);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;

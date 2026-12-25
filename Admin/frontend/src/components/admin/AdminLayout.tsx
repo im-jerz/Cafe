@@ -2,6 +2,10 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { ADMIN_EMAIL, logoutAdmin } from "../../lib/adminAuth";
 
+/**
+ * Admin shell layout adapted from TailAdmin (free Tailwind CSS admin dashboard template).
+ * https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template (MIT)
+ */
 type Props = {
   title: string;
   subtitle?: string;
@@ -14,11 +18,26 @@ const navItems = [
   { to: "/menu", label: "Menu", icon: MenuIcon, note: "Products & prices" },
   { to: "/inventory", label: "Inventory", icon: InventoryIcon, note: "Stock & forecast" },
   { to: "/sales", label: "Sales", icon: SalesIcon, note: "Orders & records" },
+  { to: "/deliveries", label: "Deliveries", icon: DeliveryIcon, note: "Monitor delivery status" },
+  { to: "/complaints", label: "Feedback", icon: FeedbackIcon, note: "Client complaints" },
+  { to: "/rider-applications", label: "Rider Applications", icon: RidersIcon, note: "Delivery applicants" },
+  { to: "/casher-accounts", label: "Casher Account", icon: CasherIcon, note: "POS login account" },
 ];
 
 export function AdminLayout({ title, subtitle, actions, children }: Props) {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try { return localStorage.getItem("hiraya_admin_sidebar_collapsed") === "1"; } catch { return false; }
+  });
+
+  const toggleCollapsed = () => {
+    setCollapsed((v) => {
+      const next = !v;
+      try { localStorage.setItem("hiraya_admin_sidebar_collapsed", next ? "1" : "0"); } catch {}
+      return next;
+    });
+  };
 
   const handleLogout = () => {
     logoutAdmin();
@@ -30,27 +49,27 @@ export function AdminLayout({ title, subtitle, actions, children }: Props) {
   });
 
   return (
-    <div className="min-h-screen bg-cream text-espresso font-body lg:grid lg:grid-cols-[252px_1fr]">
+    <div className="min-h-screen bg-cream text-espresso font-body lg:flex">
       {/* Mobile top bar */}
-      <div className="lg:hidden sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-line/70 px-4 py-3 flex items-center justify-between gap-3">
+      <div className="lg:hidden sticky top-0 z-30 bg-white border-b border-line px-4 py-3 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] border border-line/80 bg-white text-bark/75 hover:text-espresso"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line bg-white text-bark hover:text-espresso hover:bg-sand"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="admin-sidebar"
         >
           {mobileOpen ? <CloseIcon /> : <MenuToggleIcon />}
         </button>
-        <div className="min-w-0 text-center">
-          <p className="font-display text-[22px] leading-none text-espresso">Hiraya</p>
-          <p className="mt-1 text-[10.5px] text-bark/55">Cafe admin</p>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-moss text-white text-[15px] font-semibold">H</span>
+          <span className="font-semibold text-[17px] tracking-[-0.01em] text-espresso truncate">Hiraya Admin</span>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] border border-line/80 bg-white text-bark/65 hover:text-espresso"
+          className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line bg-white text-bark hover:text-espresso"
           aria-label="Log out"
           title="Log out"
         >
@@ -62,7 +81,7 @@ export function AdminLayout({ title, subtitle, actions, children }: Props) {
       {mobileOpen && (
         <button
           type="button"
-          className="lg:hidden fixed inset-0 z-20 rounded-none bg-[#2F2A26]/25 backdrop-blur-[1px]"
+          className="lg:hidden fixed inset-0 z-20 rounded-none bg-[#1D2939]/30"
           aria-label="Close menu"
           onClick={() => setMobileOpen(false)}
         />
@@ -70,29 +89,44 @@ export function AdminLayout({ title, subtitle, actions, children }: Props) {
 
       <aside
         id="admin-sidebar"
-        className={`bg-[#EFEBE4] border-r border-line/70 z-30 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-y-auto ${mobileOpen ? "fixed inset-y-0 left-0 w-[272px] block overflow-y-auto shadow-[8px_0_30px_rgba(47,42,38,0.10)]" : "hidden lg:block"}`}
+        className={`bg-[#1C2434] border-r border-[#2E3A4D] z-30 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:overflow-y-auto transition-[width] duration-200 ${collapsed ? "lg:w-[88px]" : "lg:w-[300px]"} ${mobileOpen ? "fixed inset-y-0 left-0 w-[300px] block overflow-y-auto shadow-[0_20px_50px_rgba(0,0,0,0.32)]" : "hidden lg:block"}`}
       >
         <div className="flex h-full min-h-screen flex-col lg:min-h-full">
-          <div className="px-6 py-6 border-b border-line/60">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="font-display text-[27px] leading-none text-espresso">Hiraya</p>
-                <p className="mt-2 text-[11px] text-bark/55">Cafe admin</p>
+          <div className={`px-4 py-5 border-b border-[#2E3A4D] ${collapsed ? "lg:px-3" : "lg:px-6 lg:py-7"}`}>
+            <div className={`flex items-start gap-3 ${collapsed ? "lg:flex-col lg:items-center lg:gap-3" : "justify-between"}`}>
+              <div className={`flex items-center gap-3 min-w-0 ${collapsed ? "lg:justify-center" : ""}`}>
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-moss text-white text-[18px] font-semibold shadow-[0_8px_20px_rgba(70,95,255,0.35)]">H</span>
+                <div className={`${collapsed ? "lg:hidden" : ""}`}>
+                  <p className="font-semibold text-[24px] leading-none tracking-[-0.02em] text-white">Hiraya <span className="text-[#C47A58]">Cafe</span></p>
+                  <p className="mt-2 text-[15px] text-[#9CA3AF]">Admin dashboard</p>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setMobileOpen(false)}
-                className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-[10px] border border-line/80 text-bark/60 hover:text-espresso"
-                aria-label="Close menu"
-              >
-                <CloseIcon />
-              </button>
+              <div className={`flex items-center gap-2 ${collapsed ? "lg:w-full lg:justify-center" : ""}`}>
+                <button
+                  type="button"
+                  onClick={toggleCollapsed}
+                  className="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#3D4A5E] text-[#9CA3AF] hover:text-white hover:bg-[#333A48]"
+                  aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                  aria-pressed={collapsed}
+                  title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                >
+                  <CollapseIcon collapsed={collapsed} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#3D4A5E] text-[#9CA3AF] hover:text-white"
+                  aria-label="Close menu"
+                >
+                  <CloseIcon />
+                </button>
+              </div>
             </div>
           </div>
 
-          <div className="px-3.5 py-5 flex-1">
-            <p className="px-3 mb-2.5 text-[11.5px] font-medium text-bark/55">Navigation</p>
-            <nav className="flex flex-col gap-1" aria-label="Admin navigation">
+          <div className={`px-4 py-6 flex-1 ${collapsed ? "lg:px-3" : ""}`}>
+            <p className={`px-3 mb-3 text-[15px] font-semibold uppercase tracking-[0.10em] text-[#8A99AF] ${collapsed ? "lg:hidden" : ""}`}>Menu</p>
+            <nav className="flex flex-col gap-1.5" aria-label="Admin navigation">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -100,23 +134,26 @@ export function AdminLayout({ title, subtitle, actions, children }: Props) {
                     key={item.to}
                     to={item.to}
                     onClick={() => setMobileOpen(false)}
+                    title={collapsed ? item.label : undefined}
                     className={({ isActive }) =>
-                      `group flex items-center gap-3 px-2.5 py-2.5 rounded-[12px] border transition-colors duration-200 ${
+                      `group flex items-center gap-3 rounded-lg transition-colors duration-200 ${
+                        collapsed ? "lg:justify-center lg:px-0 lg:py-3 px-3.5 py-3" : "px-3.5 py-3"
+                      } ${
                         isActive
-                          ? "bg-white border-line/80 text-espresso shadow-[0_1px_3px_rgba(47,42,38,0.05)]"
-                          : "border-transparent text-bark/80 hover:bg-white/55 hover:text-espresso"
+                          ? "bg-[#333A48] text-white"
+                          : "text-[#DEE4EE] hover:bg-[#333A48]/70 hover:text-white"
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        <span className={`inline-flex items-center justify-center w-9 h-9 rounded-[10px] border shrink-0 ${isActive ? "bg-[#F3EFE8] border-line/70 text-espresso" : "bg-white/35 border-transparent text-bark/60 group-hover:text-espresso"}`}>
+                        <span className={`inline-flex items-center justify-center w-6 h-6 shrink-0 ${isActive ? "text-[#C47A58]" : "text-[#9CA3AF] group-hover:text-white"}`}>
                           <Icon />
                         </span>
-                        <span className="min-w-0">
-                          <span className="block text-[13.5px] font-medium leading-[1.25]">{item.label}</span>
-                          <span className="block mt-0.5 text-[11px] leading-[1.3] text-bark/55">{item.note}</span>
+                        <span className={`min-w-0 flex-1 ${collapsed ? "lg:hidden" : ""}`}>
+                          <span className="block text-[17px] font-medium leading-[1.25]">{item.label}</span>
                         </span>
+                        {isActive && <span className={`ml-auto h-2 w-2 rounded-full bg-[#9A5A3A] ${collapsed ? "lg:hidden" : ""}`} aria-hidden="true" />}
                       </>
                     )}
                   </NavLink>
@@ -125,56 +162,97 @@ export function AdminLayout({ title, subtitle, actions, children }: Props) {
             </nav>
           </div>
 
-          <div className="px-5 py-5 border-t border-line/60">
-            <p className="text-[11.5px] font-medium text-bark/55 mb-1.5">Signed in as</p>
-            <p className="text-[12.5px] leading-[1.55] text-bark/80 break-words">{ADMIN_EMAIL}</p>
+          <div className={`mx-4 mb-5 mt-auto rounded-2xl border border-[#2E3A4D] bg-[#24303F] p-4 ${collapsed ? "lg:mx-2 lg:p-2 lg:bg-transparent lg:border-transparent" : ""}`}>
+            <p className={`text-[14px] font-medium uppercase tracking-[0.08em] text-[#8A99AF] mb-2 ${collapsed ? "lg:hidden" : ""}`}>Signed in as</p>
+            <div className={`flex items-center gap-3 ${collapsed ? "lg:justify-center" : ""}`}>
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#9A5A3A]/20 text-[#C47A58] text-[15px] font-semibold">A</span>
+              <p className={`text-[15px] leading-[1.45] text-[#DEE4EE] break-words min-w-0 ${collapsed ? "lg:hidden" : ""}`}>{ADMIN_EMAIL}</p>
+            </div>
             <button
               type="button"
               onClick={handleLogout}
-              className="mt-3.5 inline-flex items-center gap-2 rounded-[10px] border border-line/80 bg-white/70 px-3 py-2 text-[12.5px] text-bark/80 hover:bg-white hover:text-espresso"
+              title="Log out"
+              className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#3D4A5E] bg-[#1C2434] px-3 py-3 text-[15px] font-medium text-[#DEE4EE] hover:bg-[#333A48] hover:text-white ${collapsed ? "lg:mt-3 lg:px-0 lg:w-10 lg:h-10 lg:mx-auto" : ""}`}
             >
               <LogoutIcon />
-              <span>Log out</span>
+              <span className={`${collapsed ? "lg:hidden" : ""}`}>Log out</span>
             </button>
           </div>
         </div>
       </aside>
 
-      <div className="min-w-0">
-        <header className="border-b border-line/70 bg-cream/90 backdrop-blur-sm sticky top-0 lg:top-0 z-10">
-          <div className="px-5 md:px-8 py-4 md:py-5 max-w-[1380px] mx-auto flex flex-col md:flex-row md:items-start justify-between gap-4">
+      <div className="min-w-0 flex-1">
+        <header className="border-b border-line bg-white sticky top-0 z-10">
+          <div className="px-4 md:px-6 xl:px-10 py-4 md:py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[12px] text-bark/55 mb-1">{today}</p>
-              <h1 className="text-[clamp(22px,2.4vw,28px)] font-semibold leading-tight tracking-[-0.015em] text-espresso">{title}</h1>
-              {subtitle && <p className="mt-1.5 text-[13px] leading-[1.6] text-bark/70 max-w-[720px]">{subtitle}</p>}
+              <h1 className="text-[28px] md:text-[30px] font-semibold leading-tight tracking-[-0.02em] text-espresso">{title}</h1>
+              {subtitle ? (
+                <p className="mt-1.5 text-[16px] leading-[1.6] text-bark">{subtitle}</p>
+              ) : (
+                <p className="mt-1.5 text-[16px] leading-[1.6] text-bark">{today}</p>
+              )}
             </div>
-            {actions && <div className="flex items-center gap-3 shrink-0">{actions}</div>}
+            <div className="flex items-center gap-3 shrink-0">
+              {actions}
+              <div className="hidden md:flex items-center gap-3 pl-3 border-l border-line">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FBF1EC] text-moss text-[16px] font-semibold">A</span>
+                <div className="min-w-0">
+                  <p className="text-[16px] font-medium text-espresso leading-tight">Admin</p>
+                  <p className="text-[15px] text-bark leading-tight mt-0.5">Hiraya Cafe</p>
+                </div>
+              </div>
+            </div>
           </div>
         </header>
-        <main className="px-5 md:px-8 py-6 md:py-7 max-w-[1380px] mx-auto w-full">{children}</main>
+        <main className="p-4 md:p-6 xl:p-10">{children}</main>
       </div>
     </div>
   );
 }
 
 function DashboardIcon() {
-  return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5" /><path d="M5 10.5V21h14V10.5" /></svg>);
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5" /><path d="M5 10.5V21h14V10.5" /></svg>);
 }
 function MenuIcon() {
-  return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
 }
 function InventoryIcon() {
-  return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z" /><path d="M4 7.5V16.5L12 21l8-4.5V7.5" /><path d="M12 12v9" /></svg>);
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z" /><path d="M4 7.5V16.5L12 21l8-4.5V7.5" /><path d="M12 12v9" /></svg>);
 }
 function SalesIcon() {
-  return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 19h16" /><path d="M7 16V9" /><path d="M12 16V5" /><path d="M17 16v-7" /></svg>);
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 19h16" /><path d="M7 16V9" /><path d="M12 16V5" /><path d="M17 16v-7" /></svg>);
+}
+function DeliveryIcon() {
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 7h11v8H3z" /><path d="M14 10h4l3 3v2h-7v-5Z" /><circle cx="7.5" cy="18" r="1.5" /><circle cx="17.5" cy="18" r="1.5" /></svg>);
+}
+function RidersIcon() {
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3" /><path d="M5 20a7 7 0 0 1 14 0" /><path d="M16 11l2 2-2 2" /></svg>);
+}
+function CasherIcon() {
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 9h4" /><path d="M7 13h2" /><circle cx="16.5" cy="12.5" r="1.5" /></svg>);
+}
+function FeedbackIcon() {
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 9h8M8 13h5" /></svg>);
 }
 function LogoutIcon() {
-  return (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></svg>);
+  return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></svg>);
 }
 function MenuToggleIcon() {
-  return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
 }
 function CloseIcon() {
-  return (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>);
+  return (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>);
+}
+function CollapseIcon({ collapsed }: { collapsed: boolean }) {
+  return collapsed ? (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M9 6l6 6-6 6" />
+      <path d="M4 6v12" />
+    </svg>
+  ) : (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6" />
+      <path d="M20 6v12" />
+    </svg>
+  );
 }
