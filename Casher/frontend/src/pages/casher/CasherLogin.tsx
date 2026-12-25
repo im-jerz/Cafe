@@ -70,7 +70,7 @@ export function CasherLogin() {
     return <Navigate to="/pos" replace />;
   }
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting) return;
 
@@ -83,7 +83,7 @@ export function CasherLogin() {
     }
 
     setSubmitting(true);
-    const result = loginCasher(username.trim(), password);
+    const result = await loginCasher(username.trim(), password);
 
     if (result.ok) {
       clearDraft();
@@ -97,8 +97,10 @@ export function CasherLogin() {
       const ms = result.retryAfterMs ?? getLoginLockRemainingMs();
       setLockRemainingMs(ms);
       show("error", `Too many failed attempts. Please try again in ${Math.ceil(ms / 1000)} seconds.`);
+    } else if (result.reason === "error") {
+      show("error", result.message || "Could not connect to the server. Please try again.");
     } else {
-      show("error", "The username or password you entered is incorrect.");
+      show("error", result.message || "The username or password you entered is incorrect.");
     }
     setSubmitting(false);
   };
@@ -109,7 +111,7 @@ export function CasherLogin() {
   const inputOk = "border-line";
 
   return (
-    <div className="min-h-screen bg-[#F2EBE0] text-espresso font-body">
+    <div className="min-h-screen bg-[#F7F7F4] text-espresso font-body">
       <ToastViewport toasts={toasts} onClose={remove} />
 
       <div className="grid min-h-screen grid-cols-1 lg:grid-cols-2">

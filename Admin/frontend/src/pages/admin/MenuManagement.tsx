@@ -325,8 +325,8 @@ export function MenuManagement() {
 
   const colToggle = (key: keyof typeof visibleCols) => setVisibleCols((v) => ({ ...v, [key]: !v[key] }));
 
-  const inputBase = "w-full rounded-[10px] border bg-[#FCFAF7] px-3.5 py-2.5 font-body text-[13.5px] text-espresso outline-none transition-colors duration-200 placeholder:text-bark/40 focus:border-[#BEB5A9] focus:bg-white";
-  const inputErr = "border-[#D98A7C] bg-[#FFF8F6]";
+  const inputBase = "w-full rounded-[10px] border bg-white px-3.5 py-2.5 font-body text-[15px] text-espresso outline-none transition-colors duration-200 placeholder:text-[#98A2B3] focus:border-[#C47A58] focus:bg-white";
+  const inputErr = "border-[#FDA29B] bg-[#FFF6F5]";
   const inputOk = "border-line";
 
   return (
@@ -334,22 +334,22 @@ export function MenuManagement() {
       <ToastViewport toasts={toasts} onClose={remove} />
 
       <div className="flex flex-col gap-5">
-        <section className="rounded-2xl border border-line/80 bg-white p-4 md:p-5 shadow-[0_1px_2px_rgba(47,42,38,0.03)]">
+        <section className="rounded-2xl border border-line bg-white p-4 md:p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
           <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 flex-1">
               <div>
-                <label htmlFor="menu-search" className="mb-1.5 block font-body text-[12px] font-medium text-bark/65">Search</label>
+                <label htmlFor="menu-search" className="mb-1.5 block font-body text-[14px] font-medium text-[#667085]">Search</label>
                 <input id="menu-search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, category..." className={`${inputBase} ${inputOk}`} />
               </div>
               <div>
-                <label htmlFor="filter-category" className="mb-1.5 block font-body text-[12px] font-medium text-bark/65">Category</label>
+                <label htmlFor="filter-category" className="mb-1.5 block font-body text-[14px] font-medium text-[#667085]">Category</label>
                 <select id="filter-category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value as "All" | MenuCategory)} className={`${inputBase} ${inputOk}`}>
                   <option value="All">All categories</option>
                   {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
               <div>
-                <label htmlFor="filter-status" className="mb-1.5 block font-body text-[12px] font-medium text-bark/65">Status</label>
+                <label htmlFor="filter-status" className="mb-1.5 block font-body text-[14px] font-medium text-[#667085]">Status</label>
                 <select id="filter-status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as "All" | MenuStatus)} className={`${inputBase} ${inputOk}`}>
                   <option value="All">All statuses</option>
                   <option value="Available">Available</option>
@@ -357,39 +357,39 @@ export function MenuManagement() {
                 </select>
               </div>
               <div>
-                <label htmlFor="rows-per-page" className="mb-1.5 block font-body text-[12px] font-medium text-bark/65">Rows per page</label>
+                <label htmlFor="rows-per-page" className="mb-1.5 block font-body text-[14px] font-medium text-[#667085]">Rows per page</label>
                 <select id="rows-per-page" value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))} className={`${inputBase} ${inputOk}`}>
                   {PAGE_SIZE_OPTIONS.map((n) => <option key={n} value={n}>{n} rows</option>)}
                 </select>
               </div>
             </div>
-            <button type="button" onClick={openAdd} className="rounded-[10px] bg-espresso px-4 py-2.5 font-body text-[13px] font-medium text-cream hover:bg-[#3F3731] transition-colors shrink-0">
+            <button type="button" onClick={openAdd} className="rounded-[10px] bg-moss px-4 py-2.5 font-body text-[15px] font-medium text-white hover:bg-[#844C31] transition-colors shrink-0">
               + Add menu item
             </button>
           </div>
 
-          <div className="mt-4 pt-4 border-t border-line/70 flex flex-wrap items-center gap-3 justify-between">
+          <div className="mt-4 pt-4 border-t border-line flex flex-wrap items-center gap-3 justify-between">
             <div className="flex flex-wrap items-center gap-2">
               {activeFilters.length > 0 ? (
                 <>
-                  <span className="font-body text-[12px] text-bark/55 mr-1">Active filters:</span>
+                  <span className="font-body text-[14px] text-[#667085] mr-1">Active filters:</span>
                   {activeFilters.map((f) => (
-                    <button key={f.key} type="button" onClick={f.clear} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 font-body text-[12px] text-bark/75 hover:border-[#CFC7BB] hover:text-espresso">
+                    <button key={f.key} type="button" onClick={f.clear} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 font-body text-[14px] text-[#475467] hover:border-[#98A2B3] hover:text-espresso">
                       <span>{f.label}</span><span aria-hidden="true">×</span>
                     </button>
                   ))}
-                  <button type="button" onClick={clearAllFilters} className="font-body text-[12px] text-clay underline decoration-line underline-offset-4 ml-1">Clear all</button>
+                  <button type="button" onClick={clearAllFilters} className="font-body text-[14px] text-clay underline decoration-line underline-offset-4 ml-1">Clear all</button>
                 </>
               ) : (
-                <span className="font-body text-[12px] text-bark/50">No active filters.</span>
+                <span className="font-body text-[14px] text-[#98A2B3]">No active filters.</span>
               )}
             </div>
 
             <details className="relative">
-              <summary className="list-none cursor-pointer rounded-[10px] border border-line bg-white px-4 py-2 font-body text-[12px] text-bark/75 hover:border-[#CFC7BB] hover:text-espresso">Columns</summary>
+              <summary className="list-none cursor-pointer rounded-[10px] border border-line bg-white px-4 py-2 font-body text-[14px] text-[#475467] hover:border-[#98A2B3] hover:text-espresso">Columns</summary>
               <div className="absolute right-0 mt-2 w-52 rounded-xl border border-line bg-white p-3 shadow-[0_10px_30px_rgba(47,42,38,0.10)] z-20">
                 {(Object.keys(visibleCols) as Array<keyof typeof visibleCols>).map((key) => (
-                  <label key={key} className="flex items-center gap-2 py-1.5 font-body text-[13px] text-bark/80 capitalize">
+                  <label key={key} className="flex items-center gap-2 py-1.5 font-body text-[15px] text-[#344054] capitalize">
                     <input type="checkbox" checked={visibleCols[key]} onChange={() => colToggle(key)} />
                     <span>{key === "createdAt" ? "Date added" : key}</span>
                   </label>
@@ -400,43 +400,43 @@ export function MenuManagement() {
         </section>
 
         {selectedIds.length > 0 && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#DDD6CC] bg-[#F4F1EB] px-4 py-3">
-            <span className="font-body text-[13px] text-espresso">{selectedIds.length} selected</span>
-            <button type="button" onClick={() => runBulkStatus("Available")} className="font-body text-[12px] text-moss hover:underline">Mark available</button>
-            <button type="button" onClick={() => runBulkStatus("Unavailable")} className="font-body text-[12px] text-bark/75 hover:underline">Mark unavailable</button>
-            <button type="button" onClick={askBulkDelete} className="font-body text-[12px] text-[#A04A3A] hover:underline">Delete selected</button>
-            <button type="button" onClick={() => setSelectedIds([])} className="ml-auto font-body text-[12px] text-bark/55 underline">Clear selection</button>
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#E4E7EC] bg-[#F2F4F7] px-4 py-3">
+            <span className="font-body text-[15px] text-espresso">{selectedIds.length} selected</span>
+            <button type="button" onClick={() => runBulkStatus("Available")} className="font-body text-[14px] text-moss hover:underline">Mark available</button>
+            <button type="button" onClick={() => runBulkStatus("Unavailable")} className="font-body text-[14px] text-[#475467] hover:underline">Mark unavailable</button>
+            <button type="button" onClick={askBulkDelete} className="font-body text-[14px] text-[#A04A3A] hover:underline">Delete selected</button>
+            <button type="button" onClick={() => setSelectedIds([])} className="ml-auto font-body text-[14px] text-[#667085] underline">Clear selection</button>
           </div>
         )}
 
-        <div className="rounded-2xl border border-line/80 bg-white shadow-[0_1px_2px_rgba(47,42,38,0.03)]">
+        <div className="rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
           {/* Desktop table */}
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full min-w-[860px] border-collapse">
               <thead>
-                <tr className="border-b border-line/80 text-left bg-[#F8F5F0]">
+                <tr className="border-b border-line text-left bg-[#F9FAFB]">
                   <th className="py-3 px-4 w-12"><input type="checkbox" aria-label="Select all visible rows" checked={allVisibleSelected} onChange={toggleSelectAllVisible} /></th>
-                  <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">
-                    <button type="button" onClick={() => toggleSort("name")} className="inline-flex items-center gap-2 hover:text-espresso">Name <span className="text-[10px]">{sortMark("name")}</span></button>
+                  <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">
+                    <button type="button" onClick={() => toggleSort("name")} className="inline-flex items-center gap-2 hover:text-espresso">Name <span className="text-[12px]">{sortMark("name")}</span></button>
                   </th>
-                  {visibleCols.image && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">Image</th>}
-                  {visibleCols.category && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">Category</th>}
-                  {visibleCols.price && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">
-                    <button type="button" onClick={() => toggleSort("price")} className="inline-flex items-center gap-2 hover:text-espresso">Price <span className="text-[10px]">{sortMark("price")}</span></button>
+                  {visibleCols.image && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">Image</th>}
+                  {visibleCols.category && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">Category</th>}
+                  {visibleCols.price && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">
+                    <button type="button" onClick={() => toggleSort("price")} className="inline-flex items-center gap-2 hover:text-espresso">Price <span className="text-[12px]">{sortMark("price")}</span></button>
                   </th>}
-                  {visibleCols.status && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">
-                    <button type="button" onClick={() => toggleSort("status")} className="inline-flex items-center gap-2 hover:text-espresso">Status <span className="text-[10px]">{sortMark("status")}</span></button>
+                  {visibleCols.status && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">
+                    <button type="button" onClick={() => toggleSort("status")} className="inline-flex items-center gap-2 hover:text-espresso">Status <span className="text-[12px]">{sortMark("status")}</span></button>
                   </th>}
-                  {visibleCols.createdAt && <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">
-                    <button type="button" onClick={() => toggleSort("createdAt")} className="inline-flex items-center gap-2 hover:text-espresso">Date added <span className="text-[10px]">{sortMark("createdAt")}</span></button>
+                  {visibleCols.createdAt && <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">
+                    <button type="button" onClick={() => toggleSort("createdAt")} className="inline-flex items-center gap-2 hover:text-espresso">Date added <span className="text-[12px]">{sortMark("createdAt")}</span></button>
                   </th>}
-                  <th className="py-3 px-4 font-body text-[11.5px] font-medium text-bark/60">Actions</th>
+                  <th className="py-3 px-4 font-body text-[13px] font-medium text-[#667085]">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   Array.from({ length: 5 }).map((_, i) => (
-                    <tr key={i} className="border-b border-line/60 animate-pulse">
+                    <tr key={i} className="border-b border-line animate-pulse">
                       <td className="py-4 px-4"><div className="h-4 w-4 bg-line/80" /></td>
                       <td className="py-4 px-4"><div className="h-4 w-40 bg-line/80" /></td>
                       {visibleCols.image && <td className="py-4 px-4"><div className="h-10 w-10 bg-line/80" /></td>}
@@ -450,48 +450,48 @@ export function MenuManagement() {
                 ) : paged.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="py-14 px-6 text-center">
-                      <p className="font-body text-[16px] font-medium text-espresso">{items.length === 0 ? "No menu items yet." : "No records found."}</p>
-                      <p className="mt-3 font-body text-[14px] text-bark/60">
+                      <p className="font-body text-[17px] font-medium text-espresso">{items.length === 0 ? "No menu items yet." : "No records found."}</p>
+                      <p className="mt-3 font-body text-[15px] text-[#667085]">
                         {items.length === 0 ? "Add your first menu item to get started." : "Try a different search or filter."}
                       </p>
                       {items.length > 0 && (
-                        <button type="button" onClick={clearAllFilters} className="mt-4 font-body text-[13px] text-clay underline underline-offset-4">Clear search and filters</button>
+                        <button type="button" onClick={clearAllFilters} className="mt-4 font-body text-[15px] text-clay underline underline-offset-4">Clear search and filters</button>
                       )}
                     </td>
                   </tr>
                 ) : (
                   paged.map((item) => (
-                    <tr key={item.id} className="border-b border-line/60 last:border-b-0 hover:bg-[#FAF8F4] transition-colors cursor-pointer" onClick={() => setDetailItem(item)}>
+                    <tr key={item.id} className="border-b border-line last:border-b-0 hover:bg-[#F9FAFB] transition-colors cursor-pointer" onClick={() => setDetailItem(item)}>
                       <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
                         <input type="checkbox" aria-label={`Select ${item.name}`} checked={selectedIds.includes(item.id)} onChange={() => toggleSelect(item.id)} />
                       </td>
                       <td className="py-4 px-4">
-                        <p className="font-body text-[14px] text-espresso">{item.name}</p>
-                        <p className="font-body text-[12px] text-bark/55 mt-1 line-clamp-1 max-w-[260px]">{item.description || "No description"}</p>
+                        <p className="font-body text-[15px] text-espresso">{item.name}</p>
+                        <p className="font-body text-[14px] text-[#667085] mt-1 line-clamp-1 max-w-[260px]">{item.description || "No description"}</p>
                       </td>
                       {visibleCols.image && (
                         <td className="py-4 px-4">
                           {item.image ? (
-                            <img src={resolveMenuImageUrl(item.image)} alt={item.name} className="h-11 w-11 rounded-lg object-cover border border-line/70 bg-sand" />
+                            <img src={resolveMenuImageUrl(item.image)} alt={item.name} className="h-11 w-11 rounded-lg object-cover border border-line bg-sand" />
                           ) : (
-                            <div className="h-11 w-11 rounded-lg border border-line/70 bg-sand/70 flex items-center justify-center font-body text-[10px] text-bark/40">No img</div>
+                            <div className="h-11 w-11 rounded-lg border border-line bg-sand/70 flex items-center justify-center font-body text-[12px] text-[#98A2B3]">No img</div>
                           )}
                         </td>
                       )}
-                      {visibleCols.category && <td className="py-4 px-4 font-body text-[14px] text-bark/75">{item.category}</td>}
-                      {visibleCols.price && <td className="py-4 px-4 font-body text-[14px] text-bark/80 tabular-nums">{formatPeso(item.price)}</td>}
+                      {visibleCols.category && <td className="py-4 px-4 font-body text-[15px] text-[#475467]">{item.category}</td>}
+                      {visibleCols.price && <td className="py-4 px-4 font-body text-[15px] text-[#344054] tabular-nums">{formatPeso(item.price)}</td>}
                       {visibleCols.status && (
                         <td className="py-4 px-4">
-                          <span className={`inline-flex items-center px-2.5 py-1 rounded-full font-body text-[11px] ${item.status === "Available" ? "bg-[#EDF4E8] text-[#557245]" : "bg-[#F6ECEA] text-[#A04A3A]"}`}>
+                          <span className={`inline-flex items-center px-2.5 py-1 rounded-full font-body text-[13px] ${item.status === "Available" ? "bg-[#EDF4E8] text-[#557245]" : "bg-[#F6ECEA] text-[#A04A3A]"}`}>
                             {item.status}
                           </span>
                         </td>
                       )}
-                      {visibleCols.createdAt && <td className="py-4 px-4 font-body text-[13px] text-bark/65">{formatDate(item.createdAt)}</td>}
+                      {visibleCols.createdAt && <td className="py-4 px-4 font-body text-[15px] text-[#667085]">{formatDate(item.createdAt)}</td>}
                       <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center gap-3">
-                          <button type="button" title="Edit item" onClick={() => openEdit(item)} className="font-body text-[12px] text-bark/70 underline underline-offset-4 hover:text-espresso">Edit</button>
-                          <button type="button" title="Delete item" onClick={() => askDelete(item)} className="font-body text-[12px] text-[#A04A3A]/80 underline underline-offset-4 hover:text-[#A04A3A]">Delete</button>
+                          <button type="button" title="Edit item" onClick={() => openEdit(item)} className="font-body text-[14px] text-[#475467] underline underline-offset-4 hover:text-espresso">Edit</button>
+                          <button type="button" title="Delete item" onClick={() => askDelete(item)} className="font-body text-[14px] text-[#A04A3A]/80 underline underline-offset-4 hover:text-[#A04A3A]">Delete</button>
                         </div>
                       </td>
                     </tr>
@@ -505,7 +505,7 @@ export function MenuManagement() {
           <div className="md:hidden p-4 space-y-3">
             {loading ? (
               Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="rounded-xl border border-line/80 bg-white p-4 animate-pulse space-y-3">
+                <div key={i} className="rounded-xl border border-line bg-white p-4 animate-pulse space-y-3">
                   <div className="h-4 w-2/3 bg-line/80" />
                   <div className="h-3 w-1/2 bg-line/80" />
                   <div className="h-3 w-1/3 bg-line/80" />
@@ -513,28 +513,28 @@ export function MenuManagement() {
               ))
             ) : paged.length === 0 ? (
               <div className="py-10 text-center">
-                <p className="font-body text-[16px] font-medium text-espresso">{items.length === 0 ? "No menu items yet." : "No records found."}</p>
-                <p className="mt-2 font-body text-[14px] text-bark/60">{items.length === 0 ? "Add your first menu item to get started." : "Try a different search or filter."}</p>
-                {items.length > 0 && <button type="button" onClick={clearAllFilters} className="mt-4 font-body text-[13px] text-clay underline underline-offset-4">Clear search and filters</button>}
+                <p className="font-body text-[17px] font-medium text-espresso">{items.length === 0 ? "No menu items yet." : "No records found."}</p>
+                <p className="mt-2 font-body text-[15px] text-[#667085]">{items.length === 0 ? "Add your first menu item to get started." : "Try a different search or filter."}</p>
+                {items.length > 0 && <button type="button" onClick={clearAllFilters} className="mt-4 font-body text-[15px] text-clay underline underline-offset-4">Clear search and filters</button>}
               </div>
             ) : (
               paged.map((item) => (
-                <div key={item.id} className="rounded-xl border border-line/80 bg-[#FDFCFA] p-4" onClick={() => setDetailItem(item)}>
+                <div key={item.id} className="rounded-xl border border-line bg-white p-4" onClick={() => setDetailItem(item)}>
                   <div className="flex items-start gap-3">
                     <input type="checkbox" aria-label={`Select ${item.name}`} checked={selectedIds.includes(item.id)} onChange={() => toggleSelect(item.id)} onClick={(e) => e.stopPropagation()} className="mt-1" />
-                    {visibleCols.image && (item.image ? <img src={resolveMenuImageUrl(item.image)} alt={item.name} className="h-14 w-14 rounded-lg object-cover border border-line/70" /> : <div className="h-14 w-14 rounded-lg border border-line/70 bg-sand/70 flex items-center justify-center font-body text-[10px] text-bark/40">No img</div>)}
+                    {visibleCols.image && (item.image ? <img src={resolveMenuImageUrl(item.image)} alt={item.name} className="h-14 w-14 rounded-lg object-cover border border-line" /> : <div className="h-14 w-14 rounded-lg border border-line bg-sand/70 flex items-center justify-center font-body text-[12px] text-[#98A2B3]">No img</div>)}
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
-                        <p className="font-body text-[15px] text-espresso">{item.name}</p>
-                        {visibleCols.price && <span className="font-body text-[14px] text-bark/80 tabular-nums shrink-0">{formatPeso(item.price)}</span>}
+                        <p className="font-body text-[16px] text-espresso">{item.name}</p>
+                        {visibleCols.price && <span className="font-body text-[15px] text-[#344054] tabular-nums shrink-0">{formatPeso(item.price)}</span>}
                       </div>
-                      {visibleCols.category && <p className="mt-1 font-body text-[12px] text-bark/55">{item.category}</p>}
-                      {visibleCols.status && <span className={`inline-flex mt-2 px-2.5 py-1 rounded-full font-body text-[11px] ${item.status === "Available" ? "bg-[#EDF4E8] text-[#557245]" : "bg-[#F6ECEA] text-[#A04A3A]"}`}>{item.status}</span>}
+                      {visibleCols.category && <p className="mt-1 font-body text-[14px] text-[#667085]">{item.category}</p>}
+                      {visibleCols.status && <span className={`inline-flex mt-2 px-2.5 py-1 rounded-full font-body text-[13px] ${item.status === "Available" ? "bg-[#EDF4E8] text-[#557245]" : "bg-[#F6ECEA] text-[#A04A3A]"}`}>{item.status}</span>}
                     </div>
                   </div>
                   <div className="mt-4 flex items-center gap-4" onClick={(e) => e.stopPropagation()}>
-                    <button type="button" onClick={() => openEdit(item)} className="font-body text-[12px] text-bark/75 underline underline-offset-4">Edit</button>
-                    <button type="button" onClick={() => askDelete(item)} className="font-body text-[12px] text-[#A04A3A]/85 underline underline-offset-4">Delete</button>
+                    <button type="button" onClick={() => openEdit(item)} className="font-body text-[14px] text-[#475467] underline underline-offset-4">Edit</button>
+                    <button type="button" onClick={() => askDelete(item)} className="font-body text-[14px] text-[#A04A3A]/85 underline underline-offset-4">Delete</button>
                   </div>
                 </div>
               ))
@@ -542,14 +542,14 @@ export function MenuManagement() {
           </div>
 
           {/* Pagination */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-b-2xl px-4 py-4 border-t border-line/80 bg-[#FAF8F4]">
-            <p className="font-body text-[13px] text-bark/65">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-b-2xl px-4 py-4 border-t border-line bg-[#F9FAFB]">
+            <p className="font-body text-[15px] text-[#667085]">
               Showing {filtered.length === 0 ? 0 : (safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filtered.length)} of {filtered.length} items
             </p>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1} className="rounded-[9px] border border-line bg-white px-3 py-2 font-body text-[12px] text-bark/75 disabled:opacity-40 hover:border-[#CFC7BB] hover:text-espresso">Previous</button>
-              <span className="font-body text-[13px] text-bark/70 px-2">Page {safePage} of {totalPages}</span>
-              <button type="button" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={safePage === totalPages} className="rounded-[9px] border border-line bg-white px-3 py-2 font-body text-[12px] text-bark/75 disabled:opacity-40 hover:border-[#CFC7BB] hover:text-espresso">Next</button>
+              <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1} className="rounded-[9px] border border-line bg-white px-3 py-2 font-body text-[14px] text-[#475467] disabled:opacity-40 hover:border-[#98A2B3] hover:text-espresso">Previous</button>
+              <span className="font-body text-[15px] text-[#475467] px-2">Page {safePage} of {totalPages}</span>
+              <button type="button" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={safePage === totalPages} className="rounded-[9px] border border-line bg-white px-3 py-2 font-body text-[14px] text-[#475467] disabled:opacity-40 hover:border-[#98A2B3] hover:text-espresso">Next</button>
             </div>
           </div>
         </div>
@@ -560,25 +560,25 @@ export function MenuManagement() {
         <form onSubmit={submitForm} noValidate className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label htmlFor="item-name" className="block mb-2 font-body text-[12px] text-bark/70">Item name</label>
+              <label htmlFor="item-name" className="block mb-2 font-body text-[14px] text-[#475467]">Item name</label>
               <input id="item-name" value={form.name} onChange={(e) => setField("name", e.target.value)} onBlur={() => onBlur("name")} className={`${inputBase} ${touched.name && errors.name ? inputErr : inputOk}`} placeholder="e.g. Café Latte" />
-              {touched.name && errors.name && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.name}</p>}
+              {touched.name && errors.name && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.name}</p>}
             </div>
             <div>
-              <label htmlFor="item-category" className="block mb-2 font-body text-[12px] text-bark/70">Category</label>
+              <label htmlFor="item-category" className="block mb-2 font-body text-[14px] text-[#475467]">Category</label>
               <select id="item-category" value={form.category} onChange={(e) => setField("category", e.target.value as MenuCategory | "")} onBlur={() => onBlur("category")} className={`${inputBase} ${touched.category && errors.category ? inputErr : inputOk}`}>
                 <option value="">Select category</option>
                 {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
-              {touched.category && errors.category && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.category}</p>}
+              {touched.category && errors.category && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.category}</p>}
             </div>
             <div>
-              <label htmlFor="item-price" className="block mb-2 font-body text-[12px] text-bark/70">Price (PHP)</label>
+              <label htmlFor="item-price" className="block mb-2 font-body text-[14px] text-[#475467]">Price (PHP)</label>
               <input id="item-price" inputMode="decimal" value={form.price} onChange={(e) => setField("price", normalizePriceInput(e.target.value))} onBlur={() => onBlur("price")} className={`${inputBase} ${touched.price && errors.price ? inputErr : inputOk}`} placeholder="0.00" />
-              {touched.price && errors.price && <p className="mt-2 font-body text-[12px] text-[#A04A3A]">{errors.price}</p>}
+              {touched.price && errors.price && <p className="mt-2 font-body text-[14px] text-[#A04A3A]">{errors.price}</p>}
             </div>
             <div>
-              <label htmlFor="item-status" className="block mb-2 font-body text-[12px] text-bark/70">Status</label>
+              <label htmlFor="item-status" className="block mb-2 font-body text-[14px] text-[#475467]">Status</label>
               <select id="item-status" value={form.status} onChange={(e) => setField("status", e.target.value as MenuStatus)} className={`${inputBase} ${inputOk}`}>
                 <option value="Available">Available</option>
                 <option value="Unavailable">Unavailable</option>
@@ -587,34 +587,34 @@ export function MenuManagement() {
           </div>
 
           <div>
-            <label htmlFor="item-description" className="block mb-2 font-body text-[12px] text-bark/70">Description <span className="normal-case tracking-normal text-bark/45">(optional)</span></label>
+            <label htmlFor="item-description" className="block mb-2 font-body text-[14px] text-[#475467]">Description <span className="normal-case tracking-normal text-[#98A2B3]">(optional)</span></label>
             <textarea id="item-description" rows={3} value={form.description} onChange={(e) => setField("description", e.target.value)} onBlur={() => onBlur("description")} className={`${inputBase} ${touched.description && errors.description ? inputErr : inputOk} resize-y`} placeholder="Short description of the item" />
             <div className="mt-2 flex justify-between gap-4">
-              {touched.description && errors.description ? <p className="font-body text-[12px] text-[#A04A3A]">{errors.description}</p> : <span />}
-              <p className="font-body text-[11px] text-bark/45">{form.description.length}/160</p>
+              {touched.description && errors.description ? <p className="font-body text-[14px] text-[#A04A3A]">{errors.description}</p> : <span />}
+              <p className="font-body text-[13px] text-[#98A2B3]">{form.description.length}/160</p>
             </div>
           </div>
 
           <div>
-            <label className="block mb-2 font-body text-[12px] text-bark/70">Image <span className="normal-case tracking-normal text-bark/45">(optional, JPG/PNG/WEBP, max 2MB)</span></label>
+            <label className="block mb-2 font-body text-[14px] text-[#475467]">Image <span className="normal-case tracking-normal text-[#98A2B3]">(optional, JPG/PNG/WEBP, max 2MB)</span></label>
             <div className="flex items-start gap-4 flex-wrap">
               {form.image ? (
                 <img src={resolveMenuImageUrl(form.image)} alt="Preview" className="h-24 w-24 rounded-xl object-cover border border-line bg-sand" />
               ) : (
-                <div className="h-24 w-24 rounded-xl border border-line bg-sand/60 flex items-center justify-center font-body text-[11px] text-bark/45">No image</div>
+                <div className="h-24 w-24 rounded-xl border border-line bg-sand/60 flex items-center justify-center font-body text-[13px] text-[#98A2B3]">No image</div>
               )}
               <div className="space-y-2">
-                <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => onPickImage(e.target.files?.[0] ?? null)} className="block font-body text-[13px] text-bark/75" />
-                {form.image && <button type="button" onClick={() => setForm((f) => ({ ...f, image: "" }))} className="font-body text-[12px] text-[#A04A3A] underline underline-offset-4">Remove image</button>}
-                <p className="font-body text-[11px] text-bark/50">Image is compressed before saving.</p>
-                {imageError && <p className="font-body text-[12px] text-[#A04A3A]">{imageError}</p>}
+                <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => onPickImage(e.target.files?.[0] ?? null)} className="block font-body text-[15px] text-[#475467]" />
+                {form.image && <button type="button" onClick={() => setForm((f) => ({ ...f, image: "" }))} className="font-body text-[14px] text-[#A04A3A] underline underline-offset-4">Remove image</button>}
+                <p className="font-body text-[13px] text-[#98A2B3]">Image is compressed before saving.</p>
+                {imageError && <p className="font-body text-[14px] text-[#A04A3A]">{imageError}</p>}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-2 border-t border-line/70">
-            <button type="button" onClick={() => { if (!saving) setFormOpen(false); }} className="px-5 py-3 font-body text-[12px] text-bark/70 hover:text-espresso transition-colors">Cancel</button>
-            <button type="submit" disabled={saving} className="rounded-[10px] bg-espresso px-5 py-2.5 font-body text-[13px] font-medium text-cream hover:bg-[#3F3731] transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+          <div className="flex items-center justify-end gap-3 pt-2 border-t border-line">
+            <button type="button" onClick={() => { if (!saving) setFormOpen(false); }} className="px-5 py-3 font-body text-[14px] text-[#475467] hover:text-espresso transition-colors">Cancel</button>
+            <button type="submit" disabled={saving} className="rounded-[10px] bg-moss px-5 py-2.5 font-body text-[15px] font-medium text-white hover:bg-[#844C31] transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
               {saving ? "Saving..." : editing ? "Save changes" : "Add item"}
             </button>
           </div>
@@ -626,23 +626,23 @@ export function MenuManagement() {
         {detailItem && (
           <div className="space-y-5">
             {detailItem.image ? (
-              <img src={resolveMenuImageUrl(detailItem.image)} alt={detailItem.name} className="w-full max-h-[280px] rounded-xl object-cover border border-line/70" />
+              <img src={resolveMenuImageUrl(detailItem.image)} alt={detailItem.name} className="w-full max-h-[280px] rounded-xl object-cover border border-line" />
             ) : (
-              <div className="w-full h-[180px] rounded-xl border border-line/70 bg-sand/60 flex items-center justify-center font-body text-[13px] text-bark/45">No image</div>
+              <div className="w-full h-[180px] rounded-xl border border-line bg-sand/60 flex items-center justify-center font-body text-[15px] text-[#98A2B3]">No image</div>
             )}
             <div>
               <p className="text-[20px] font-semibold leading-snug tracking-[-0.01em] text-espresso">{detailItem.name}</p>
-              <p className="mt-2 font-body text-[14px] text-bark/65">{detailItem.description || "No description."}</p>
+              <p className="mt-2 font-body text-[15px] text-[#667085]">{detailItem.description || "No description."}</p>
             </div>
-            <div className="grid grid-cols-2 gap-4 font-body text-[13.5px]">
-              <div><p className="text-[11px] text-bark/50 mb-1">Category</p><p className="text-espresso">{detailItem.category}</p></div>
-              <div><p className="text-[11px] text-bark/50 mb-1">Price</p><p className="text-espresso tabular-nums">{formatPeso(detailItem.price)}</p></div>
-              <div><p className="text-[11px] text-bark/50 mb-1">Status</p><p className={detailItem.status === "Available" ? "text-moss" : "text-[#A04A3A]"}>{detailItem.status}</p></div>
-              <div><p className="text-[11px] text-bark/50 mb-1">Date added</p><p className="text-espresso">{formatDate(detailItem.createdAt)}</p></div>
+            <div className="grid grid-cols-2 gap-4 font-body text-[15px]">
+              <div><p className="text-[13px] text-[#98A2B3] mb-1">Category</p><p className="text-espresso">{detailItem.category}</p></div>
+              <div><p className="text-[13px] text-[#98A2B3] mb-1">Price</p><p className="text-espresso tabular-nums">{formatPeso(detailItem.price)}</p></div>
+              <div><p className="text-[13px] text-[#98A2B3] mb-1">Status</p><p className={detailItem.status === "Available" ? "text-moss" : "text-[#A04A3A]"}>{detailItem.status}</p></div>
+              <div><p className="text-[13px] text-[#98A2B3] mb-1">Date added</p><p className="text-espresso">{formatDate(detailItem.createdAt)}</p></div>
             </div>
-            <div className="flex gap-3 pt-2 border-t border-line/70">
-              <button type="button" onClick={() => { openEdit(detailItem); setDetailItem(null); }} className="rounded-[10px] bg-espresso px-4 py-2.5 font-body text-[13px] font-medium text-cream hover:bg-[#3F3731] transition-colors">Edit</button>
-              <button type="button" onClick={() => setDetailItem(null)} className="px-5 py-3 font-body text-[12px] text-bark/70 hover:text-espresso">Close</button>
+            <div className="flex gap-3 pt-2 border-t border-line">
+              <button type="button" onClick={() => { openEdit(detailItem); setDetailItem(null); }} className="rounded-[10px] bg-moss px-4 py-2.5 font-body text-[15px] font-medium text-white hover:bg-[#844C31] transition-colors">Edit</button>
+              <button type="button" onClick={() => setDetailItem(null)} className="px-5 py-3 font-body text-[14px] text-[#475467] hover:text-espresso">Close</button>
             </div>
           </div>
         )}
@@ -650,10 +650,10 @@ export function MenuManagement() {
 
       {/* Confirm Modal */}
       <Modal open={confirm.open} title={confirm.title} onClose={() => { if (!confirming) setConfirm((c) => ({ ...c, open: false })); }}>
-        <p className="font-body text-[15px] leading-[1.8] text-bark/80">{confirm.message}</p>
+        <p className="font-body text-[16px] leading-[1.8] text-[#344054]">{confirm.message}</p>
         <div className="mt-8 flex items-center justify-end gap-3">
-          <button type="button" onClick={() => setConfirm((c) => ({ ...c, open: false }))} disabled={confirming} className="px-5 py-3 font-body text-[12px] text-bark/70 hover:text-espresso disabled:opacity-50">Cancel</button>
-          <button type="button" onClick={runConfirm} disabled={confirming} className="bg-[#A04A3A] px-5 py-3 font-body text-[12px] text-cream hover:bg-[#8F3D2E] transition-colors disabled:opacity-60">
+          <button type="button" onClick={() => setConfirm((c) => ({ ...c, open: false }))} disabled={confirming} className="px-5 py-3 font-body text-[14px] text-[#475467] hover:text-espresso disabled:opacity-50">Cancel</button>
+          <button type="button" onClick={runConfirm} disabled={confirming} className="bg-[#A04A3A] px-5 py-3 font-body text-[14px] text-white hover:bg-[#8F3D2E] transition-colors disabled:opacity-60">
             {confirming ? "Processing..." : "Confirm"}
           </button>
         </div>

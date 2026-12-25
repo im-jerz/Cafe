@@ -64,59 +64,59 @@ export function AdminDashboard() {
             <Link
               key={stat.label}
               to={stat.to}
-              className="rounded-2xl border border-line/80 bg-white p-5 shadow-[0_1px_2px_rgba(47,42,38,0.03)] transition-all hover:border-[#D5CDC2] hover:shadow-[0_4px_16px_rgba(47,42,38,0.05)]"
+              className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all hover:border-[#D0D5DD] hover:shadow-[0_6px_18px_rgba(16,24,40,0.06)]"
             >
-              <p className="text-[12.5px] font-medium text-bark/70">{stat.label}</p>
+              <p className="text-[14px] font-medium text-[#475467]">{stat.label}</p>
               <p className="mt-2.5 text-[30px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-espresso">{stat.value}</p>
-              <p className="mt-2.5 text-[12.5px] leading-[1.55] text-bark/60">{stat.note}</p>
+              <p className="mt-2.5 text-[14px] leading-[1.55] text-[#667085]">{stat.note}</p>
             </Link>
           ))}
         </section>
 
         <section className="grid grid-cols-1 xl:grid-cols-[1.4fr_1fr] gap-5">
-          <div className="rounded-2xl border border-line/80 bg-white p-5 md:p-6 shadow-[0_1px_2px_rgba(47,42,38,0.03)]">
+          <div className="rounded-2xl border border-line bg-white p-5 md:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
-                <h2 className="text-[16px] font-semibold tracking-[-0.01em] text-espresso">Needs attention</h2>
-                <p className="mt-1 text-[12.5px] leading-[1.6] text-bark/60">Inventory items that may run out soon, based on recent usage.</p>
+                <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-espresso">Needs attention</h2>
+                <p className="mt-1 text-[14px] leading-[1.6] text-[#667085]">Inventory items that may run out soon, based on recent usage.</p>
               </div>
-              <Link to="/inventory" className="text-[12.5px] font-medium text-moss underline underline-offset-4 decoration-[#C9D8C4] hover:decoration-moss shrink-0">Open inventory</Link>
+              <Link to="/inventory" className="text-[14px] font-medium text-moss underline underline-offset-4 decoration-[#C9D8C4] hover:decoration-moss shrink-0">Open inventory</Link>
             </div>
 
             {loading ? (
-              <div className="space-y-3 animate-pulse">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-12 rounded-lg bg-[#F3EFE9]" />)}</div>
+              <div className="space-y-3 animate-pulse">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-12 rounded-lg bg-[#F2F4F7]" />)}</div>
             ) : atRisk.length === 0 ? (
-              <div className="rounded-xl border border-line/70 bg-[#FAF8F4] px-4 py-6">
-                <p className="text-[13.5px] font-medium text-espresso">No urgent inventory risks right now.</p>
-                <p className="mt-1 text-[12.5px] leading-[1.6] text-bark/60">Record stock movements in Inventory to keep forecasts accurate.</p>
+              <div className="rounded-xl border border-line bg-[#F9FAFB] px-4 py-6">
+                <p className="text-[15px] font-medium text-espresso">No urgent inventory risks right now.</p>
+                <p className="mt-1 text-[14px] leading-[1.6] text-[#667085]">Record stock movements in Inventory to keep forecasts accurate.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] border-collapse">
                   <thead>
-                    <tr className="border-b border-line/80 text-left">
-                      <th className="py-3 pr-4 text-[11.5px] font-medium text-bark/55">Item</th>
-                      <th className="py-3 pr-4 text-[11.5px] font-medium text-bark/55">Stock left</th>
-                      <th className="py-3 pr-4 text-[11.5px] font-medium text-bark/55">Estimate</th>
-                      <th className="py-3 text-[11.5px] font-medium text-bark/55">Suggested action</th>
+                    <tr className="border-b border-line text-left">
+                      <th className="py-3 pr-4 text-[13px] font-medium text-[#667085]">Item</th>
+                      <th className="py-3 pr-4 text-[13px] font-medium text-[#667085]">Stock left</th>
+                      <th className="py-3 pr-4 text-[13px] font-medium text-[#667085]">Estimate</th>
+                      <th className="py-3 text-[13px] font-medium text-[#667085]">Suggested action</th>
                     </tr>
                   </thead>
                   <tbody>
                     {atRisk.map((item) => (
-                      <tr key={item.itemId} className="border-b border-line/60 last:border-b-0">
-                        <td className="py-3 pr-4 text-[13.5px] text-espresso">
+                      <tr key={item.itemId} className="border-b border-line last:border-b-0">
+                        <td className="py-3 pr-4 text-[15px] text-espresso">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span>{item.name}</span>
-                            <span className={`inline-flex px-2 py-0.5 rounded-full text-[10.5px] font-medium ${
-                              item.risk === "Critical" ? "bg-[#F9ECEA] text-[#9A4A3B]" :
-                              item.risk === "High" ? "bg-[#FBF4E6] text-[#86652F]" :
-                              "bg-[#F2EFEA] text-[#6A5A3A]"
+                            <span className={`inline-flex px-2 py-0.5 rounded-full text-[12px] font-medium ${
+                              item.risk === "Critical" ? "bg-[#FEF3F2] text-[#D92D20]" :
+                              item.risk === "High" ? "bg-[#FFFAEB] text-[#B54708]" :
+                              "bg-[#FFFAEB] text-[#B54708]"
                             }`}>{item.risk}</span>
                           </div>
                         </td>
-                        <td className="py-3 pr-4 text-[13.5px] text-bark/75 tabular-nums">{formatStock(item.stock)} {item.unit}</td>
-                        <td className="py-3 pr-4 text-[13.5px] text-bark/75">{item.daysUntilStockout !== null ? `~${formatStock(item.daysUntilStockout)} days left` : "No usage data"}</td>
-                        <td className="py-3 text-[13.5px] font-medium text-moss">{item.suggestedReorderQty > 0 ? `Reorder ${formatStock(item.suggestedReorderQty)} ${item.unit}` : "Check stock"}</td>
+                        <td className="py-3 pr-4 text-[15px] text-[#475467] tabular-nums">{formatStock(item.stock)} {item.unit}</td>
+                        <td className="py-3 pr-4 text-[15px] text-[#475467]">{item.daysUntilStockout !== null ? `~${formatStock(item.daysUntilStockout)} days left` : "No usage data"}</td>
+                        <td className="py-3 text-[15px] font-medium text-moss">{item.suggestedReorderQty > 0 ? `Reorder ${formatStock(item.suggestedReorderQty)} ${item.unit}` : "Check stock"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -125,28 +125,28 @@ export function AdminDashboard() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-line/80 bg-white p-5 md:p-6 shadow-[0_1px_2px_rgba(47,42,38,0.03)]">
-            <h2 className="text-[16px] font-semibold tracking-[-0.01em] text-espresso">Quick actions</h2>
-            <p className="mt-1 text-[12.5px] leading-[1.6] text-bark/60">Common tasks, one click away.</p>
+          <div className="rounded-2xl border border-line bg-white p-5 md:p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+            <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-espresso">Quick actions</h2>
+            <p className="mt-1 text-[14px] leading-[1.6] text-[#667085]">Common tasks, one click away.</p>
             <div className="mt-4 space-y-2.5">
-              <Link to="/inventory" className="block rounded-xl border border-line/80 px-4 py-3.5 transition-colors hover:border-[#D5CDC2] hover:bg-[#FAF8F4]">
-                <p className="text-[13.5px] font-medium text-espresso">Update inventory stock</p>
-                <p className="mt-1 text-[12px] leading-[1.55] text-bark/60">Record stock in/out so forecasts stay accurate.</p>
+              <Link to="/inventory" className="block rounded-xl border border-line px-4 py-3.5 transition-colors hover:border-[#D0D5DD] hover:bg-[#F9FAFB]">
+                <p className="text-[15px] font-medium text-espresso">Update inventory stock</p>
+                <p className="mt-1 text-[14px] leading-[1.55] text-[#667085]">Record stock in/out so forecasts stay accurate.</p>
               </Link>
-              <Link to="/menu" className="block rounded-xl border border-line/80 px-4 py-3.5 transition-colors hover:border-[#D5CDC2] hover:bg-[#FAF8F4]">
-                <p className="text-[13.5px] font-medium text-espresso">Manage menu items</p>
-                <p className="mt-1 text-[12px] leading-[1.55] text-bark/60">Add, edit, or update availability and prices.</p>
+              <Link to="/menu" className="block rounded-xl border border-line px-4 py-3.5 transition-colors hover:border-[#D0D5DD] hover:bg-[#F9FAFB]">
+                <p className="text-[15px] font-medium text-espresso">Manage menu items</p>
+                <p className="mt-1 text-[14px] leading-[1.55] text-[#667085]">Add, edit, or update availability and prices.</p>
               </Link>
-              <Link to="/sales" className="block rounded-xl border border-line/80 px-4 py-3.5 transition-colors hover:border-[#D5CDC2] hover:bg-[#FAF8F4]">
-                <p className="text-[13.5px] font-medium text-espresso">Review sales records</p>
-                <p className="mt-1 text-[12px] leading-[1.55] text-bark/60">Check walk-in and online orders in one place.</p>
+              <Link to="/sales" className="block rounded-xl border border-line px-4 py-3.5 transition-colors hover:border-[#D0D5DD] hover:bg-[#F9FAFB]">
+                <p className="text-[15px] font-medium text-espresso">Review sales records</p>
+                <p className="mt-1 text-[14px] leading-[1.55] text-[#667085]">Check walk-in and online orders in one place.</p>
               </Link>
             </div>
 
-            <div className="mt-5 pt-5 border-t border-line/70">
-              <p className="text-[12px] font-medium text-bark/55 mb-1.5">Inventory value on hand</p>
+            <div className="mt-5 pt-5 border-t border-line">
+              <p className="text-[14px] font-medium text-[#667085] mb-1.5">Inventory value on hand</p>
               <p className="text-[26px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-espresso">{forecast ? formatPeso(forecast.summary.totalStockValue) : "—"}</p>
-              <p className="mt-2 text-[12px] leading-[1.55] text-bark/60">Estimated from current stock × unit cost.</p>
+              <p className="mt-2 text-[14px] leading-[1.55] text-[#667085]">Estimated from current stock × unit cost.</p>
             </div>
           </div>
         </section>

@@ -21,8 +21,8 @@ const STYLES: Record<ToastKind, string> = {
   success: "border-[#CFE0C8] bg-[#F5FAF3] text-[#47603F]",
   error: "border-[#E8C9C2] bg-[#FDF6F4] text-[#8A4234]",
   warning: "border-[#E9DBBD] bg-[#FCF8EF] text-[#7A6530]",
-  info: "border-[#DDD6CC] bg-white text-[#4A4039]",
-  loading: "border-[#DDD6CC] bg-white text-[#4A4039]",
+  info: "border-[#E4E7EC] bg-white text-[#4A4039]",
+  loading: "border-[#E4E7EC] bg-white text-[#4A4039]",
 };
 
 const DOT: Record<ToastKind, string> = {
@@ -79,10 +79,10 @@ export function ToastViewport({ toasts, onClose }: { toasts: ToastItem[]; onClos
           } ${t.leaving ? "translate-x-3 opacity-0" : "translate-x-0 opacity-100"}`}
           role="status"
         >
-          <span className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${DOT[t.kind]} ${t.kind === "loading" ? "animate-pulse" : ""}`}>
+          <span className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold ${DOT[t.kind]} ${t.kind === "loading" ? "animate-pulse" : ""}`}>
             {ICON[t.kind]}
           </span>
-          <p className="flex-1 font-body text-[13.5px] leading-[1.55]">{t.message}</p>
+          <p className="flex-1 font-body text-[15px] leading-[1.55]">{t.message}</p>
           <button
             type="button"
             onClick={() => onClose(t.id)}
